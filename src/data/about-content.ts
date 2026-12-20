@@ -194,7 +194,7 @@ export const aboutSkills = [
         icon: 'devicon:java',
         summary:
           '아주 오래, 아주 많이 쓰이는 프로그래밍 언어예요. 은행이나 쇼핑몰처럼 큰 서비스의 서버를 만들 때 많이 써요.',
-        usedIn: ['A11yMARKET'],
+        usedIn: ['Insightnova', 'A11yMARKET'],
         href: 'https://dev.java',
       },
       {
@@ -210,7 +210,7 @@ export const aboutSkills = [
         icon: 'devicon:spring',
         summary:
           'Java·Kotlin으로 서버를 빠르게 만들게 도와주는 도구 상자예요. 로그인, 데이터 저장 같은 기본 기능이 준비돼 있어요.',
-        usedIn: ['A11yMARKET'],
+        usedIn: ['Insightnova', 'A11yMARKET'],
         href: 'https://spring.io/projects/spring-boot',
       },
       {
@@ -225,7 +225,7 @@ export const aboutSkills = [
         name: 'Node.js (Nitro)',
         icon: 'devicon:nodejs',
         summary: '웹 브라우저에서 쓰던 JavaScript를 서버에서도 돌릴 수 있게 해 주는 도구예요.',
-        usedIn: ['Allot', 'Pipit', 'reins'],
+        usedIn: ['Insightnova', 'Allot', 'Pipit', 'reins'],
         href: 'https://nodejs.org',
       },
     ],
@@ -330,7 +330,7 @@ export const aboutSkills = [
         name: 'React',
         icon: 'devicon:react',
         summary: 'Meta가 만든 웹 화면 도구예요. 화면을 블록처럼 조립해서 만들어요.',
-        usedIn: ['A11yMARKET'],
+        usedIn: ['Insightnova', 'A11yMARKET'],
         href: 'https://react.dev',
       },
       {
@@ -360,7 +360,7 @@ export const aboutSkills = [
         iconClass: 'text-foreground',
         summary:
           'GitHub에 있는 컨테이너 이미지 보관함이에요. 만든 프로그램 상자를 올려 두고 서버에서 꺼내 써요.',
-        usedIn: ['Allot', 'Pipit', 'croffle', 'Homelab'],
+        usedIn: ['Insightnova', 'Allot', 'Pipit', 'croffle', 'Homelab'],
         href: 'https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry',
       },
       {
