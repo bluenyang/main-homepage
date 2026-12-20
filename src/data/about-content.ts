@@ -1,8 +1,8 @@
 import a11ymarketLogo from '@/assets/projects/a11ymarket.png';
 import croffleLogo from '@/assets/projects/croffle.png';
-import myBlogLogo from '@/assets/projects/my-blog.png';
-import porgLogo from '@/assets/projects/porg.png';
-import thedayThePlaceLogo from '@/assets/projects/theday-theplace.png';
+import allotLogo from '@/assets/projects/allot.svg';
+import pipitLogo from '@/assets/projects/pipit.png';
+import reinsLogo from '@/assets/projects/reins.svg';
 
 export type AboutLink = {
   label: string;
@@ -192,72 +192,118 @@ export const aboutSkills = [
 // 진행 중(현재) 프로젝트를 시작일 최신순으로, 그다음 종료된 프로젝트를 종료일 최신순으로 배치
 export const aboutProjects = [
   {
-    id: 'porg',
-    title: 'porg',
-    role: 'Solo · Go',
-    period: '2026.06 – 현재',
-    logo: porgLogo,
-    teaser: 'PostgreSQL wire protocol부터 구현하는 실험용 DBMS',
-    techStack: ['Go 1.26+', 'PostgreSQL FE/BE wire protocol', 'TCP :5432'],
+    id: 'allot',
+    title: 'Allot',
+    role: 'Solo · 풀스택 · Self-hosted',
+    period: '2026.11 – 현재',
+    logo: allotLogo,
+    teaser: '월급 분배·구독·할부를 계획하고 이번 달 여유를 보는 셀프 호스팅 재무 앱',
+    techStack: [
+      'Vue 3',
+      'Vite',
+      'Hono',
+      'TypeScript',
+      'PostgreSQL',
+      'Drizzle',
+      'Better Auth',
+      'MCP',
+      'Docker',
+      'GHCR',
+    ],
     features: [
-      '완성된 Postgres 대신 FE/BE 계약을 직접 구현하는 학습·실험용 엔진',
-      'cmd/porg 진입점과 internal/wire 프로토콜 계층 분리',
-      '로드맵: Wire → 인메모리 → 영속성 → 타입/SQL 호환',
+      '월급 → 통장 흐름도(고정 금액·출금 연동·여유 전부)와 구간별 분배 규칙',
+      '구독 플랜 전환 예약, 할부 회차, 외화 환율 자동 갱신, 12달 잔액 예상',
+      '주말·공휴일(음력 포함) 규칙을 반영한 월급일·이체일·결제일 달력',
+      'MCP로 연결한 AI가 변경을 제안하고, 사용자가 확인해야 반영되는 구조',
+      '비밀번호·OIDC·GitHub·Google 로그인과 제공자별 가입 정책',
     ],
     challenges: [
-      '클라이언트가 기대하는 Startup 핸드셰이크를 모름 → StartupMessage 파싱으로 user/database 확인',
+      '여러 사용자의 금융 데이터 격리 → 앱 조건 + PostgreSQL RLS 두 겹, 전용 롤로 BYPASSRLS 차단',
+      '외부 로그인 토큰·client secret 보관 → 사용자별 데이터 키 + 마스터 키 봉투 암호화와 키 교체 명령',
+      'AI가 데이터를 바로 바꾸는 위험 → 모든 저장을 변경 묶음으로 남기고 AI 변경은 대기 중 제안으로만 허용',
     ],
     learnings: [
-      'SQL/스토리지보다 wire protocol을 먼저 두면 기존 클라이언트와 같은 계약으로 붙일 수 있음',
-      '단계마다 “쓸 수 있는 상태”를 정의하는 로드맵이 실험 범위를 통제함',
-      '다음 마일스톤: AuthenticationOk · ReadyForQuery',
+      '“한 달”의 기준(달력·카드 집계·월급일)을 설정으로 빼서 모든 계산이 같은 기준을 따르게 설계',
+      '읽기 전용 컨테이너·시작 시 마이그레이션으로 단일 이미지 배포를 단순화',
+      '홈랩에서 실사용하며 v0.2까지 릴리스',
     ],
-    links: [{ label: 'Repo', href: 'https://github.com/bluenyang/porg' }],
+    links: [
+      { label: 'Repo', href: 'https://github.com/bluenyang/allot' },
+      { label: 'Releases', href: 'https://github.com/bluenyang/allot/releases' },
+    ],
     badge: '진행 중',
   },
   {
-    id: 'my-blog',
-    title: 'my-blog',
-    role: 'Solo · Nuxt 4 SSR · Nitro BFF',
-    period: '2026.07 – 현재',
-    logo: myBlogLogo,
-    teaser: 'blog.bluenyang.kr · Directus GraphQL + Netlify Edge 운영 블로그',
+    id: 'reins',
+    title: 'reins',
+    role: 'Solo · CLI · AI 개발 하네스',
+    period: '2026.10 – 현재',
+    logo: reinsLogo,
+    teaser: 'AI 코딩 에이전트용 하네스(AGENTS.md·skills·역할)를 설치·마이그레이션·업데이트하는 CLI',
     techStack: [
-      'Nuxt 4',
-      'Vue 3',
-      'Nitro BFF',
-      'Directus GraphQL',
-      'Tailwind CSS v4',
-      'Redis',
-      'Netlify Edge',
-      'Yarn Berry',
+      'TypeScript',
+      'Node.js 22+',
+      'pnpm workspace',
+      'Vitest',
+      'npm',
+      'AGENTS.md',
+      'Agent Skills',
     ],
     features: [
-      '브라우저/SSR → composables → Nitro `/api/*` → Directus GraphQL BFF',
-      '페이지별 GraphQL 쿼리로 CMS 호출을 최초 2회·이후 1회로 축소',
-      'RSS·sitemap·slug 생성(directus-extensions)과 Redis 캐시 무효화',
-      '멀티 사이트용 스키마·권한·공유 Nuxt 패키지/CLI npm 배포',
+      '`npx @bluenyang/reins install`로 저장소에 에이전트 하네스를 설치·갱신',
+      'Claude Code · Codex · Antigravity · Cursor 등 여러 에이전트 지원',
+      '역할 그룹(PM·Planner·Implementer·Auditor 등)에 모델을 배정해 단일/멀티 에이전트 전환',
+      'gates.yaml로 변경된 영역의 검사만 실행, 전체 검사는 CI가 담당',
+      'light/full 프로필로 큰 모델과 작은 오픈 모델 모두 지원',
     ],
     challenges: [
-      'Tistory·정적 md 빌드 한계 → Nuxt SSR + Directus로 이전, 구 URL 리다이렉트로 유입 유지',
-      '멀티 블로그 CMS 통합 → 스키마·권한·트리거로 서비스 간 콘텐츠 격리',
-      'Edge SSR에서 본문 미포함 → useRequestFetch·slug 정규화로 GSC 색인 정상화',
+      '프로젝트마다 손으로 복사한 하네스가 서로 달라짐 → 설치·마이그레이션 도구로 통일',
+      '검증·감사를 강제하던 0.3에서 6시간 넘는 리뷰 루프 발생 → 0.4에서 제약 대신 맥락을 주고 사람이 다섯 지점만 결정하도록 재설계',
     ],
     learnings: [
-      'BFF에서 쿼리 빌드·데이터 가공을 맡아 프론트 composable을 단순화',
-      '공개 콘텐츠는 OIDC 없이, 관리 대시보드에서 CMS를 연동하는 운영 분리',
-      '티스토리 이전 포함 포스트 48편 운영 중',
+      '유능한 모델에는 통제보다 맥락이 낫고, 리뷰는 멈출 기준이 있어야 한다는 것',
+      '모든 파일에 소유자와 삭제 시점을 두는 수명 관리',
+      'npm 0.4.0 릴리스, 사내·개인 프로젝트에 적용 중',
     ],
     links: [
-      { label: 'Live', href: 'https://blog.bluenyang.kr' },
-      { label: 'Blog Repo', href: 'https://github.com/bluenyang/my-blog' },
-      { label: 'Packaged Repo', href: 'https://github.com/team-croffle/blogs' },
-      {
-        label: 'Directus ext.',
-        href: 'https://github.com/bluenyang/directus-extensions',
-      },
+      { label: 'Repo', href: 'https://github.com/bluenyang/reins' },
+      { label: 'npm', href: 'https://www.npmjs.com/package/@bluenyang/reins' },
     ],
-    badge: '유지보수',
+    badge: '진행 중',
+  },
+  {
+    id: 'pipit-bot',
+    title: 'Pipit',
+    role: 'Croffle Dev. · 백엔드 · Discord 봇',
+    period: '2026.08 – 현재',
+    logo: pipitLogo,
+    teaser: '소규모 개발팀의 GitHub 알림·역할·음악을 Discord 한 곳으로 모으는 봇과 대시보드',
+    techStack: [
+      'TypeScript',
+      'Sapphire',
+      'discord.js v14',
+      'Hono',
+      'PostgreSQL',
+      'Drizzle',
+      'Better Auth',
+      'Docker Compose',
+    ],
+    features: [
+      'GitHub App으로 PR·이슈 이벤트를 채널에 알리고 담당자·리뷰어 변경에 맞춰 공지를 갱신',
+      '리액션 역할, 초대 로거, 90일 보관 감사 로그',
+      '별도 music worker와 공유 볼륨으로 스트리밍하는 플러그형 음악 재생',
+      '모든 설정을 다루는 웹 대시보드(비밀번호·OIDC·Discord·GitHub 로그인)',
+    ],
+    challenges: [
+      '봇 프로세스에 음악 처리까지 몰려 불안정 → 봇 + 내장 pipit-api + music worker로 분리',
+      '계속 쌓이는 데이터와 설정이 섞임 → 누적 데이터는 PostgreSQL, 설정은 JSON 파일로 분리',
+    ],
+    learnings: [
+      '웹훅·내부 콜백·대시보드 API를 한 내장 API 서버로 묶는 구조',
+      '홈랩에서 GHCR 이미지로 운영하며 v0.9까지 릴리스',
+    ],
+    links: [{ label: 'Repo', href: 'https://github.com/team-croffle/pipit-bot' }],
+    badge: '운영 중',
   },
   {
     id: 'croffle',
@@ -278,6 +324,7 @@ export const aboutProjects = [
       'pnpm monorepo',
       'electron-updater',
       'changeset',
+      'Go (동기화 서버)',
     ],
     features: [
       '메인/렌더러 타입 공유 IPC·Preload, OS 알림·HTTP 래핑 API',
@@ -285,6 +332,7 @@ export const aboutProjects = [
       'manifest 기반 확장: Vue 외 JS/React/Svelte 화면 플러그인 가능',
       'GitHub Release·zip으로 확장 설치, electron-updater CI 배포',
       '@croffledev/* 확장 CLI·types npm 배포',
+      'Go + SQLite 셀프호스트 동기화 서버(선택)로 여러 기기 간 변경 공유·팀 일정 공유',
     ],
     challenges: [
       'WinUI 불안정·Linux 미지원 → Electron 재작성으로 Windows/macOS/Linux 지원',
@@ -350,33 +398,6 @@ export const aboutProjects = [
       { label: 'Docs', href: 'https://github.com/gscd-dev/A11yMARKET-Resources' },
     ],
     logo: a11ymarketLogo,
-  },
-  {
-    id: 'theday-theplace',
-    title: '그 날, 그 곳',
-    role: '팀원 · 인프라·크롤러 담당 · 3인',
-    period: '2025.05 – 2025.09',
-    logo: thedayThePlaceLogo,
-    teaser: '전국 박물관·전시 정보를 지도에서 탐색 · 2025 관광데이터 활용 공모전 출품',
-    techStack: ['Go', 'goquery', 'Gemini API', 'SvelteKit', 'Supabase', 'Kakao Map API', 'Netlify'],
-    features: [
-      'Go worker pool(goroutine+channel)로 여러 박물관·전시 사이트를 병렬 크롤링',
-      '비정형 텍스트는 Gemini API로 정리해 표준 Exhibition 스키마로 변환',
-      'Supabase를 크롤러-웹 공용 저장소로 구성해 별도 API 서버 없이 데이터 파이프라인 구축',
-      '카카오맵 기반 검색 및 마커 클릭 시 상세 페이지 이동',
-    ],
-    challenges: [
-      '기관마다 다른 페이지 구조 → worker pool 병렬 크롤링 + Gemini 파싱으로 표준화',
-      '크롤러·웹이 분리된 서비스 → Supabase 공용 저장소로 API 서버 없이 데이터 공유',
-    ],
-    learnings: [
-      '규칙 기반 파싱의 한계를 LLM 파싱으로 보완하는 하이브리드 수집 전략',
-      '2025 관광데이터 활용 공모전 출품 (본선 진출 실패), 현재 수정 계획 중',
-    ],
-    links: [
-      { label: 'Web', href: 'https://github.com/rhfrhftkxtkx/theDay-thePlace' },
-      { label: 'Cron', href: 'https://github.com/rhfrhftkxtkx/Cron-Server' },
-    ],
   },
 ] satisfies readonly ProjectItem[];
 
