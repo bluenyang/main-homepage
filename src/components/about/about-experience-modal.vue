@@ -3,6 +3,7 @@
   import { glassPanelClass } from '@/data/about-content';
   import { Icon } from '@iconify/vue';
   import { onUnmounted, watch } from 'vue';
+  import AboutHomelabDiagrams from './about-homelab-diagrams.vue';
 
   const props = defineProps<{
     item: ExperienceItem | null;
@@ -53,8 +54,8 @@
         @click="emit('close')"
       ></button>
       <div
-        :class="glassPanelClass"
-        class="relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto p-6 shadow-xl md:p-8"
+        :class="[glassPanelClass, item.hasDetailPanel ? 'max-w-5xl' : 'max-w-2xl']"
+        class="relative z-10 max-h-[85vh] w-full overflow-y-auto p-6 shadow-xl md:p-8"
       >
         <div class="flex items-start justify-between gap-4">
           <div>
@@ -83,48 +84,7 @@
           {{ item.detailSummary }}
         </p>
 
-        <div class="mt-6 space-y-3 font-sans text-sm" aria-label="Homelab architecture">
-          <div class="flex justify-center">
-            <span
-              class="border-border bg-background/50 text-foreground rounded-xl border px-4 py-2"
-            >
-              Cloudflare
-            </span>
-          </div>
-          <div class="text-muted flex justify-center" aria-hidden="true">↓</div>
-          <div class="flex justify-center">
-            <span
-              class="border-border bg-background/50 text-foreground rounded-xl border px-4 py-2"
-            >
-              Traefik
-            </span>
-          </div>
-          <div class="text-muted flex justify-center" aria-hidden="true">↓</div>
-          <div class="flex flex-wrap justify-center gap-3">
-            <span
-              class="border-border bg-background/50 text-foreground rounded-xl border px-4 py-2"
-            >
-              App Services
-            </span>
-            <span
-              class="border-border bg-background/50 text-foreground rounded-xl border px-4 py-2"
-            >
-              Authentik OIDC
-            </span>
-          </div>
-          <div class="text-muted flex justify-center" aria-hidden="true">↓</div>
-          <div class="flex flex-wrap justify-center gap-3">
-            <span class="border-accent/40 bg-accent/10 text-foreground rounded-xl border px-4 py-2">
-              PostgreSQL
-            </span>
-            <span class="border-accent/40 bg-accent/10 text-foreground rounded-xl border px-4 py-2">
-              Redis
-            </span>
-            <span class="border-accent/40 bg-accent/10 text-foreground rounded-xl border px-4 py-2">
-              MinIO
-            </span>
-          </div>
-        </div>
+        <AboutHomelabDiagrams v-if="item.id === 'homelab'" class="mt-8" />
       </div>
     </div>
   </Teleport>
