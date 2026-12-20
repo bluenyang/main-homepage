@@ -100,11 +100,11 @@ export const aboutIntro = {
   nameKo: '안규태',
   nameEn: 'Gyutae Ahn',
   // profile.md / resume.md 한줄 소개 (body 첫 문장을 headline으로 승격)
-  headline: '설계를 중시하고, 개발부터 운영까지의 과정을 이해하는 AX 솔루션 엔지니어입니다.',
+  headline: '설계를 중시하고 개발부터 운영까지의 과정을 이해하는 AX 솔루션 엔지니어입니다.',
   // profile.md Backend 한줄
   subline:
     'Spring Boot, Go, PostgreSQL, 컨테이너 기반 홈랩 인프라 운영 경험이 있는 아키텍트 지향 개발자입니다.',
-  body: '백엔드 API, RDBMS 기반 시스템, 인프라 구축, CI/CD 파이프라인 구축 등을 직접 설계하고 운영하며 실전 경험을 쌓았습니다. 새로운 스택에 빠르게 적응하며, 확장형 데스크톱 앱, MCP 기반 서비스, 개인 홈랩 인프라까지 다양한 도메인과 운영 전반에 걸쳐 문제를 해결해왔습니다.',
+  body: '백엔드 API, RDBMS 기반 시스템, 인프라와 CI/CD 파이프라인 구축 등을 직접 설계하고 운영하며 실전 경험을 쌓았습니다. 새로운 스택에 빠르게 적응하며 확장형 데스크톱 앱, MCP 기반 서비스, 개인 홈랩 인프라까지 다양한 도메인과 운영 전반에 걸쳐 문제를 해결해왔습니다.',
   ctas: [
     { label: 'GitHub', href: 'https://github.com/bluenyang' },
     { label: 'Blog', href: 'https://blog.bluenyang.kr' },
@@ -123,7 +123,7 @@ export const aboutEducations = [
     org: '멀티캠퍼스 · [현대이지웰]',
     period: '2025.07 – 2025.12',
     role: '수료 · A11yMARKET 팀장',
-    teaser: '접근성 중개 쇼핑몰을 팀장으로 수행, 과정 프로젝트 최우수',
+    teaser: '접근성 중개 쇼핑몰 프로젝트를 팀장으로 수행, 과정 프로젝트 최우수',
     bullets: [
       '4인 팀 팀장·개발 리드로 Spring Boot 기반 A11yMARKET 설계·구현',
       '도메인/인증/CI·CD·QA runner까지 서버·인프라를 주도',
@@ -172,7 +172,7 @@ export const aboutSkills = [
         name: 'Gemini',
         icon: 'devicon:gemini',
         summary:
-          'Google이 만든 AI예요. 글뿐 아니라 사진도 이해해서, 그림 속 내용을 말로 정리해 줄 수 있어요.',
+          'Google이 만든 AI예요. 글뿐 아니라 사진도 이해해서 그림 속 내용을 말로 정리해 줄 수 있어요.',
         usedIn: ['A11yMARKET', 'reins'],
         href: 'https://gemini.google.com',
       },
@@ -277,7 +277,7 @@ export const aboutSkills = [
         name: 'Cloudflare',
         icon: 'devicon:cloudflare',
         summary:
-          '사이트 주소(도메인)를 관리하고, 사이트를 더 빠르고 안전하게 만들어 주는 서비스예요.',
+          '사이트 주소(도메인)를 관리하고 사이트를 더 빠르고 안전하게 만들어 주는 서비스예요.',
         usedIn: ['Homelab'],
         href: 'https://www.cloudflare.com',
       },
@@ -286,7 +286,7 @@ export const aboutSkills = [
         icon: 'simple-icons:wireguard',
         iconClass: 'text-[#88171a] dark:text-[#f0676c]',
         summary:
-          '멀리 떨어진 기기들을 비밀 터널로 이어서, 한 집 안에 있는 것처럼 통신하게 해 주는 VPN이에요.',
+          '멀리 떨어진 기기들을 비밀 터널로 이어서 한 집 안에 있는 것처럼 통신하게 해 주는 VPN이에요.',
         usedIn: ['Homelab'],
         href: 'https://www.wireguard.com',
       },
@@ -381,7 +381,7 @@ export const aboutSkills = [
         name: 'Cloudflare',
         icon: 'devicon:cloudflare',
         summary:
-          '전 세계에 흩어진 서버로 사이트를 가까운 곳에서 빠르게 보여 주고, DNS로 주소를 연결해 줘요.',
+          '전 세계에 흩어진 서버로 사이트를 가까운 곳에서 빠르게 보여 주고 DNS로 주소를 연결해 줘요.',
         usedIn: ['Homelab', '이 홈페이지'],
         href: 'https://www.cloudflare.com',
       },
@@ -421,7 +421,7 @@ export const aboutProjects = [
       '월급 → 통장 흐름도(고정 금액·출금 연동·여유 전부)와 구간별 분배 규칙',
       '구독 플랜 전환 예약, 할부 회차, 외화 환율 자동 갱신, 12달 잔액 예상',
       '주말·공휴일(음력 포함) 규칙을 반영한 월급일·이체일·결제일 달력',
-      'MCP로 연결한 AI가 변경을 제안하고, 사용자가 확인해야 반영되는 구조',
+      'MCP로 연결한 AI가 변경을 제안하고 사용자가 확인해야 반영되는 구조',
       '비밀번호·OIDC·GitHub·Google 로그인과 제공자별 가입 정책',
     ],
     challenges: [
@@ -468,7 +468,7 @@ export const aboutProjects = [
       '검증·감사를 강제하던 0.3에서 6시간 넘는 리뷰 루프 발생 → 0.4에서 제약 대신 맥락을 주고 사람이 다섯 지점만 결정하도록 재설계',
     ],
     learnings: [
-      '유능한 모델에는 통제보다 맥락이 낫고, 리뷰는 멈출 기준이 있어야 한다는 것',
+      '유능한 모델에는 통제보다 맥락이 낫고 리뷰는 멈출 기준이 있어야 한다는 것',
       '모든 파일에 소유자와 삭제 시점을 두는 수명 관리',
       'npm 0.4.0 릴리스, 사내·개인 프로젝트에 적용 중',
     ],
@@ -539,7 +539,7 @@ export const aboutProjects = [
       'manifest 기반 확장: Vue 외 JS/React/Svelte 화면 플러그인 가능',
       'GitHub Release·zip으로 확장 설치, electron-updater CI 배포',
       '@croffledev/* 확장 CLI·types npm 배포',
-      'Go + SQLite 셀프호스트 동기화 서버(선택)로 여러 기기 간 변경 공유·팀 일정 공유',
+      'Go + SQLite 셀프호스트 동기화 서버(선택)로 여러 기기 간 변경·팀 일정 공유',
     ],
     challenges: [
       'WinUI 불안정·Linux 미지원 → Electron 재작성으로 Windows/macOS/Linux 지원',
@@ -593,7 +593,7 @@ export const aboutProjects = [
       'Git과 분리된 Jenkins 배포 → GitHub Actions·Docker로 CI/CD 통합·스토리지 네트워크 분리',
     ],
     learnings: [
-      'fetch join / EntityGraph로 N+1을 줄이고, Kotlin·JDSL로 동적 쿼리·널 안정성 개선 중',
+      'fetch join / EntityGraph로 N+1을 줄이고 Kotlin·JDSL로 동적 쿼리·널 안전성 개선 중',
       'RDB·Redis·오브젝트 스토리지를 역할별로 나누는 인프라 설계',
       '멀티캠퍼스 Java 풀스택 아카데미 과정 프로젝트 최우수(2025.12)',
     ],
@@ -651,7 +651,7 @@ export const aboutExperiences = [
       '홈 서버 2대(Rocky Linux + Docker Compose)를 중심으로 원격 실험 사이트와 클라우드를 WireGuard 허브 앤 스포크로 묶어 하나의 사설 네트워크로 씁니다. 리버스 프록시는 진입점으로 공개 여부를 나누고, 앱은 Dex OIDC와 통합 PostgreSQL·Valkey·MinIO 위에서 GHCR 이미지로 배포합니다.',
     bullets: [
       'OpenWrt 엣지 라우터를 허브로 원격·클라우드 사이트를 WireGuard 스플릿 터널로 연결',
-      'VLAN으로 서버·개인 기기를 분리하고, 겹치지 않는 대역 설계로 NAT 없이 사이트 간 라우팅',
+      'VLAN으로 서버·개인 기기를 분리하고 겹치지 않는 대역 설계로 NAT 없이 사이트 간 라우팅',
       'Traefik 공개/내부 진입점 분리 → 진입점을 지정하지 않은 서비스는 기본 비공개',
       'split-horizon DNS(dnsmasq) · ACME DNS-01 와일드카드 인증서',
       '서비스별 DB 분산 → 통합 PostgreSQL(pgvector)·Valkey·MinIO로 백업·운영 단순화',
