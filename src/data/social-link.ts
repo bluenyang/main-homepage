@@ -22,9 +22,4 @@ export const socialLinks = [
   },
   { name: 'Blog', href: 'https://blog.bluenyang.kr/', icon: 'lucide:coffee' },
   { name: 'Downloads', href: 'https://dl.bluenyang.kr/public/', icon: 'mdi:download' },
-  {
-    name: 'Docs',
-    href: 'https://docs.bluenyang.kr/s/public/',
-    icon: 'mdi:file-document-outline',
-  },
 ] as const satisfies readonly SocialLink[];

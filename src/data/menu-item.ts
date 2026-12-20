@@ -28,5 +28,4 @@ export const menuItems = [
     ],
   },
   { name: 'Downloads', href: 'https://dl.bluenyang.kr/public/', external: true },
-  { name: 'Docs', href: 'https://docs.bluenyang.kr/s/public', external: true },
 ] as const satisfies readonly MenuItem[];
