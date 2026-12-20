@@ -13,6 +13,14 @@ export type SkillItem = {
   name: string;
   /** Iconify icon name, e.g. `devicon:java` */
   icon: string;
+  /** Extra classes for monochrome icons, e.g. brand colour per theme */
+  iconClass?: string;
+  /** Plain-language explanation shown in the skill dialog */
+  summary: string;
+  /** Projects / experiences where it was used */
+  usedIn: readonly string[];
+  /** Official site or service page */
+  href: string;
 };
 
 export type SkillGroup = {
@@ -143,48 +151,247 @@ export const aboutEducations = [
 
 export const aboutSkills = [
   {
+    group: 'AI / Agents',
+    items: [
+      {
+        name: 'Claude',
+        icon: 'devicon:claude',
+        summary:
+          'Anthropic이 만든 AI 비서예요. 말로 부탁하면 코드를 읽고 고치고, 긴 작업도 차근차근 이어서 해 줘요.',
+        usedIn: ['Insightnova', 'reins', 'Allot', 'Pipit'],
+        href: 'https://claude.ai',
+      },
+      {
+        name: 'GPT',
+        icon: 'simple-icons:openai',
+        summary: 'OpenAI가 만든 AI예요. ChatGPT와 Codex로 질문에 답하거나 코드를 대신 써 줘요.',
+        usedIn: ['reins'],
+        href: 'https://chatgpt.com',
+      },
+      {
+        name: 'Gemini',
+        icon: 'devicon:gemini',
+        summary:
+          'Google이 만든 AI예요. 글뿐 아니라 사진도 이해해서, 그림 속 내용을 말로 정리해 줄 수 있어요.',
+        usedIn: ['A11yMARKET', 'reins'],
+        href: 'https://gemini.google.com',
+      },
+      {
+        name: 'Qwen',
+        icon: 'devicon:qwen',
+        summary:
+          'Alibaba가 만든 AI예요. 누구나 받아서 내 컴퓨터에서 돌릴 수 있는 공개 모델이 있어요.',
+        usedIn: ['reins'],
+        href: 'https://qwen.ai',
+      },
+    ],
+  },
+  {
     group: 'Backend',
     items: [
-      { name: 'Java', icon: 'devicon:java' },
-      { name: 'Kotlin', icon: 'devicon:kotlin' },
-      { name: 'Spring Boot', icon: 'devicon:spring' },
-      { name: 'Go', icon: 'devicon:go' },
-      { name: 'Node.js (Nitro)', icon: 'devicon:nodejs' },
+      {
+        name: 'Java',
+        icon: 'devicon:java',
+        summary:
+          '아주 오래, 아주 많이 쓰이는 프로그래밍 언어예요. 은행이나 쇼핑몰처럼 큰 서비스의 서버를 만들 때 많이 써요.',
+        usedIn: ['A11yMARKET'],
+        href: 'https://dev.java',
+      },
+      {
+        name: 'Kotlin',
+        icon: 'devicon:kotlin',
+        summary:
+          'Java와 함께 쓸 수 있는 더 간결한 언어예요. 같은 일을 더 짧고 안전하게 쓸 수 있어요.',
+        usedIn: ['A11yMARKET'],
+        href: 'https://kotlinlang.org',
+      },
+      {
+        name: 'Spring Boot',
+        icon: 'devicon:spring',
+        summary:
+          'Java·Kotlin으로 서버를 빠르게 만들게 도와주는 도구 상자예요. 로그인, 데이터 저장 같은 기본 기능이 준비돼 있어요.',
+        usedIn: ['A11yMARKET'],
+        href: 'https://spring.io/projects/spring-boot',
+      },
+      {
+        name: 'Go',
+        icon: 'devicon:go',
+        summary:
+          'Google이 만든 빠르고 단순한 언어예요. 여러 일을 동시에 처리하는 데 강해서 크롤러나 서버에 잘 맞아요.',
+        usedIn: ['croffle (동기화 서버)'],
+        href: 'https://go.dev',
+      },
+      {
+        name: 'Node.js (Nitro)',
+        icon: 'devicon:nodejs',
+        summary: '웹 브라우저에서 쓰던 JavaScript를 서버에서도 돌릴 수 있게 해 주는 도구예요.',
+        usedIn: ['Allot', 'Pipit', 'reins'],
+        href: 'https://nodejs.org',
+      },
     ],
   },
   {
     group: 'Infra / Data',
     items: [
-      { name: 'PostgreSQL', icon: 'devicon:postgresql' },
-      { name: 'Redis', icon: 'devicon:redis' },
-      { name: 'MinIO', icon: 'simple-icons:minio' },
-      { name: 'Docker Compose', icon: 'devicon:docker' },
-      { name: 'Traefik', icon: 'devicon:traefikproxy' },
-      { name: 'Authentik (OIDC)', icon: 'simple-icons:authentik' },
-      { name: 'Cloudflare', icon: 'devicon:cloudflare' },
+      {
+        name: 'PostgreSQL',
+        icon: 'devicon:postgresql',
+        summary:
+          '데이터를 표처럼 정리해서 안전하게 보관하는 데이터베이스예요. 여러 사람이 동시에 써도 내용이 꼬이지 않아요.',
+        usedIn: ['Allot', 'Pipit', 'A11yMARKET', 'Homelab'],
+        href: 'https://www.postgresql.org',
+      },
+      {
+        name: 'Redis',
+        icon: 'devicon:redis',
+        summary:
+          '자주 쓰는 데이터를 메모리에 잠깐 올려 두는 아주 빠른 저장소예요. 같은 걸 다시 찾을 때 훨씬 빨라져요.',
+        usedIn: ['A11yMARKET', 'Homelab (Valkey)'],
+        href: 'https://redis.io',
+      },
+      {
+        name: 'MinIO',
+        icon: 'simple-icons:minio',
+        summary:
+          '사진이나 파일을 보관하는 창고를 내 서버에 직접 차리는 도구예요. AWS S3와 같은 방식으로 쓸 수 있어요.',
+        usedIn: ['Homelab'],
+        href: 'https://min.io',
+      },
+      {
+        name: 'Docker Compose',
+        icon: 'devicon:docker',
+        summary:
+          '프로그램을 “상자(컨테이너)”에 담아 어디서든 똑같이 돌리고, 여러 상자를 파일 하나로 한꺼번에 켜고 끄는 도구예요.',
+        usedIn: ['Homelab', 'Allot', 'Pipit', 'A11yMARKET'],
+        href: 'https://docs.docker.com/compose/',
+      },
+      {
+        name: 'Traefik',
+        icon: 'devicon:traefikproxy',
+        summary:
+          '인터넷에서 들어온 요청을 알맞은 서비스로 안내해 주는 문지기예요. HTTPS 인증서도 알아서 받아 와요.',
+        usedIn: ['Homelab', 'Allot'],
+        href: 'https://traefik.io/traefik',
+      },
+      {
+        name: 'Cloudflare',
+        icon: 'devicon:cloudflare',
+        summary:
+          '사이트 주소(도메인)를 관리하고, 사이트를 더 빠르고 안전하게 만들어 주는 서비스예요.',
+        usedIn: ['Homelab'],
+        href: 'https://www.cloudflare.com',
+      },
+      {
+        name: 'WireGuard',
+        icon: 'simple-icons:wireguard',
+        iconClass: 'text-[#88171a] dark:text-[#f0676c]',
+        summary:
+          '멀리 떨어진 기기들을 비밀 터널로 이어서, 한 집 안에 있는 것처럼 통신하게 해 주는 VPN이에요.',
+        usedIn: ['Homelab'],
+        href: 'https://www.wireguard.com',
+      },
+      {
+        name: 'OpenWrt',
+        icon: 'simple-icons:openwrt',
+        iconClass: 'text-[#00b5e2]',
+        summary:
+          '집 공유기에 설치하는 리눅스예요. 공유기를 내 마음대로 설정할 수 있는 작은 서버로 바꿔 줘요.',
+        usedIn: ['Homelab'],
+        href: 'https://openwrt.org',
+      },
     ],
   },
   {
-    group: 'Desktop / TS',
+    group: 'Desktop',
     items: [
-      { name: 'TypeScript', icon: 'devicon:typescript' },
-      { name: 'Electron', icon: 'devicon:electron' },
+      {
+        name: 'Electron',
+        icon: 'simple-icons:electron',
+        iconClass: 'text-[#47848f] dark:text-[#9feaf9]',
+        summary:
+          '웹 기술로 윈도우·맥·리눅스용 프로그램을 한 번에 만드는 도구예요. VS Code나 Discord도 이걸로 만들었어요.',
+        usedIn: ['croffle'],
+        href: 'https://www.electronjs.org',
+      },
     ],
   },
   {
-    group: 'Frontend (보조)',
+    group: 'Frontend',
     items: [
-      { name: 'Vue/Nuxt', icon: 'devicon:vuejs' },
-      { name: 'React', icon: 'devicon:react' },
+      {
+        name: 'Vue/Nuxt',
+        icon: 'devicon:vuejs',
+        summary:
+          '웹 화면을 조각(컴포넌트)으로 나눠 쉽게 만드는 도구예요. Nuxt는 Vue로 더 큰 사이트를 만들게 도와줘요.',
+        usedIn: ['Allot', 'croffle', '이 홈페이지'],
+        href: 'https://vuejs.org',
+      },
+      {
+        name: 'React',
+        icon: 'devicon:react',
+        summary: 'Meta가 만든 웹 화면 도구예요. 화면을 블록처럼 조립해서 만들어요.',
+        usedIn: ['A11yMARKET'],
+        href: 'https://react.dev',
+      },
+      {
+        name: 'TypeScript',
+        icon: 'devicon:typescript',
+        summary:
+          'JavaScript에 “이건 숫자, 이건 글자” 같은 규칙을 붙인 언어예요. 실수를 실행하기 전에 미리 잡아 줘요.',
+        usedIn: ['Allot', 'reins', 'Pipit', 'croffle'],
+        href: 'https://www.typescriptlang.org',
+      },
     ],
   },
   {
     group: 'Delivery',
     items: [
-      { name: 'GitHub Actions', icon: 'devicon:githubactions' },
-      { name: 'GHCR', icon: 'devicon:github' },
-      { name: 'AWS', icon: 'devicon:amazonwebservices' },
-      { name: 'Netlify', icon: 'devicon:netlify' },
+      {
+        name: 'GitHub Actions',
+        icon: 'devicon:githubactions',
+        summary:
+          '코드를 올리면 테스트하고 빌드하고 배포하는 일을 로봇이 대신 해 주는 GitHub 기능이에요.',
+        usedIn: ['Allot', 'Pipit', 'croffle', 'A11yMARKET'],
+        href: 'https://github.com/features/actions',
+      },
+      {
+        name: 'GHCR',
+        icon: 'simple-icons:github',
+        iconClass: 'text-foreground',
+        summary:
+          'GitHub에 있는 컨테이너 이미지 보관함이에요. 만든 프로그램 상자를 올려 두고 서버에서 꺼내 써요.',
+        usedIn: ['Allot', 'Pipit', 'croffle', 'Homelab'],
+        href: 'https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry',
+      },
+      {
+        name: 'AWS',
+        icon: 'devicon:amazonwebservices',
+        summary: 'Amazon이 빌려주는 컴퓨터·저장 공간 서비스예요. 필요한 만큼만 빌려 쓸 수 있어요.',
+        usedIn: ['A11yMARKET'],
+        href: 'https://aws.amazon.com',
+      },
+      {
+        name: 'Netlify',
+        icon: 'devicon:netlify',
+        summary: '웹사이트 파일을 올리면 바로 인터넷에 공개해 주는 서비스예요.',
+        usedIn: ['이 홈페이지', '개인 프로젝트'],
+        href: 'https://www.netlify.com',
+      },
+      {
+        name: 'Cloudflare',
+        icon: 'devicon:cloudflare',
+        summary:
+          '전 세계에 흩어진 서버로 사이트를 가까운 곳에서 빠르게 보여 주고, DNS로 주소를 연결해 줘요.',
+        usedIn: ['Homelab', '이 홈페이지'],
+        href: 'https://www.cloudflare.com',
+      },
+      {
+        name: 'OCI',
+        icon: 'devicon:oracle',
+        summary: 'Oracle이 빌려주는 클라우드 컴퓨터 서비스(Oracle Cloud Infrastructure)예요.',
+        usedIn: ['Homelab'],
+        href: 'https://www.oracle.com/cloud/',
+      },
     ],
   },
 ] as const satisfies readonly SkillGroup[];
