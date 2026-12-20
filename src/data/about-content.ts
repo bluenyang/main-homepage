@@ -382,18 +382,35 @@ export const aboutProjects = [
 
 export const aboutExperiences = [
   {
+    id: 'insightnova',
+    title: 'Insightnova',
+    org: 'AX1팀 · 대한민국 세종',
+    period: '2026.08 – 현재',
+    role: '전임 연구원',
+    teaser: '내부 솔루션 개발·기능 개선과 인프라 운영을 담당',
+    bullets: [
+      '사내 솔루션 신규 기능 개발과 기존 기능 개선',
+      '서비스 배포·운영 인프라 관리',
+      'AI 코딩 에이전트 기반 개발 흐름을 팀 프로젝트에 적용',
+    ],
+    links: [{ label: 'Website', href: 'https://insightnova.kr' }],
+  },
+  {
     id: 'croffle-dev',
     title: 'Croffle Dev.',
     org: 'Team Croffle',
     period: '2024.09 – 현재',
-    role: '개발 리드 / 아키텍트',
+    role: '개발 리드',
     teaser: '확장형 Electron 생산성 앱의 메인 프로세스·배포를 리드',
     bullets: [
       '5인 팀에서 croffle 설계·메인 프로세스·확장 로딩·배포 담당',
       '교내 수상작을 Electron으로 재작성해 크로스플랫폼으로 운영',
       'Release 6+, @croffledev/* npm, 팀 실사용 유지보수',
     ],
-    links: [{ label: 'GitHub', href: 'https://github.com/team-croffle' }],
+    links: [
+      { label: 'Website', href: 'https://croffledev.kr' },
+      { label: 'GitHub', href: 'https://github.com/team-croffle' },
+    ],
   },
   {
     id: 'homelab',
