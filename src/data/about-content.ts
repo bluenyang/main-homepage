@@ -100,11 +100,11 @@ export const aboutIntro = {
   nameKo: '안규태',
   nameEn: 'Gyutae Ahn',
   // profile.md / resume.md 한줄 소개 (body 첫 문장을 headline으로 승격)
-  headline: '설계를 중시하고, 개발부터 운영까지의 과정을 이해하는 신입 SW 엔지니어입니다.',
+  headline: '설계를 중시하고, 개발부터 운영까지의 과정을 이해하는 AX 솔루션 엔지니어입니다.',
   // profile.md Backend 한줄
   subline:
-    'Spring Boot·Go·PostgreSQL과 Docker 기반 홈랩 운영 경험이 있는 백엔드 지향 개발자입니다.',
-  body: 'PostgreSQL 통합, OIDC 기반 인증, CI/CD 파이프라인 구축 등을 직접 설계하고 운영하며 실전 경험을 쌓았습니다. 새로운 스택에 빠르게 적응하며, 접근성 중개 쇼핑몰부터 확장형 데스크톱 앱, 개인 홈랩 인프라까지 백엔드와 운영 전반에 걸쳐 문제를 해결해왔습니다.',
+    'Spring Boot, Go, PostgreSQL, 컨테이너 기반 홈랩 인프라 운영 경험이 있는 아키텍트 지향 개발자입니다.',
+  body: '백엔드 API, RDBMS 기반 시스템, 인프라 구축, CI/CD 파이프라인 구축 등을 직접 설계하고 운영하며 실전 경험을 쌓았습니다. 새로운 스택에 빠르게 적응하며, 확장형 데스크톱 앱, MCP 기반 서비스, 개인 홈랩 인프라까지 다양한 도메인과 운영 전반에 걸쳐 문제를 해결해왔습니다.',
   ctas: [
     { label: 'GitHub', href: 'https://github.com/bluenyang' },
     { label: 'Blog', href: 'https://blog.bluenyang.kr' },
