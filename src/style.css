@@ -39,3 +39,8 @@
   --accent-foreground: oklch(0.18 0.025 250);
   --overlay: oklch(0.1 0.03 250 / 0.65);
 }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -18,14 +18,9 @@
   <section :id="'experiences'" class="scroll-mt-32">
     <div :class="glassPanelClass" class="p-6 md:p-10">
       <h2 class="text-foreground font-sans text-2xl font-semibold">Experiences</h2>
-      <p class="text-muted mt-2 font-sans text-sm">팀 활동 · 경험</p>
 
-      <ol class="mt-8 space-y-6">
-        <li
-          v-for="item in aboutExperiences"
-          :key="item.id"
-          class="border-border/60 bg-background/30 rounded-2xl border p-5"
-        >
+      <ol class="divide-border/60 mt-6 divide-y">
+        <li v-for="item in aboutExperiences" :key="item.id" class="py-6 first:pt-0 last:pb-0">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
               <h3 class="text-foreground font-sans text-lg font-semibold">
@@ -33,7 +28,7 @@
               </h3>
               <p class="text-muted mt-0.5 font-sans text-sm">{{ item.org }} · {{ item.role }}</p>
             </div>
-            <p class="text-muted shrink-0 font-sans text-sm">{{ item.period }}</p>
+            <p class="text-muted shrink-0 font-sans text-sm tabular-nums">{{ item.period }}</p>
           </div>
           <p class="text-foreground/85 mt-2 font-sans text-sm">{{ item.teaser }}</p>
 

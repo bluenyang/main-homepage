@@ -54,15 +54,17 @@
       ></button>
       <div
         :class="glassPanelClass"
-        class="scrollbar-thumb-border relative z-10 max-h-[85vh] w-full max-w-2xl scrollbar-thin scrollbar-track-transparent overflow-y-auto p-6 shadow-xl md:p-8"
+        class="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden shadow-xl"
       >
-        <div class="flex items-start justify-between gap-4">
+        <div
+          class="border-border/60 flex shrink-0 items-start justify-between gap-4 border-b px-6 pt-5 pb-4 md:px-8 md:pt-6"
+        >
           <div class="flex min-w-0 items-start gap-4">
             <img
               v-if="project.logo"
               :src="project.logo"
               :alt="`${project.title} logo`"
-              class="border-border/60 size-14 shrink-0 rounded-xl border object-cover"
+              class="border-border/60 size-12 shrink-0 rounded-xl border object-cover"
             />
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
@@ -80,7 +82,6 @@
                 </span>
               </div>
               <p class="text-muted mt-1 font-sans text-sm">{{ project.period }} · {{ project.role }}</p>
-              <p class="text-foreground/80 mt-2 font-sans text-sm">{{ project.teaser }}</p>
             </div>
           </div>
           <button
@@ -93,7 +94,11 @@
           </button>
         </div>
 
-        <div class="mt-8 space-y-6">
+        <div
+          class="scrollbar-thumb-border scrollbar-thin scrollbar-track-transparent space-y-6 overflow-y-auto px-6 pt-5 pb-6 md:px-8 md:pb-8"
+        >
+          <p class="text-foreground/80 font-sans text-sm">{{ project.teaser }}</p>
+
           <section>
             <h4 class="text-muted font-sans text-xs tracking-wide uppercase">Tech stack</h4>
             <ul class="mt-3 flex flex-wrap gap-2">

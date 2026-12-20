@@ -23,11 +23,11 @@
   <section :id="'projects'" class="scroll-mt-32">
     <div :class="glassPanelClass" class="p-6 md:p-10">
       <h2 class="text-foreground font-sans text-2xl font-semibold">Featured Projects</h2>
-      <ol class="mt-8 space-y-3">
+      <ol class="divide-border/60 -mx-3 mt-6 divide-y">
         <li v-for="project in aboutProjects" :key="project.id">
           <button
             type="button"
-            class="group border-border/60 bg-background/30 hover:border-accent/50 hover:bg-background/50 flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-colors duration-200"
+            class="group hover:bg-background/50 flex w-full items-start gap-4 rounded-xl px-3 py-5 text-left transition-colors duration-200"
             @click="openProject(project)"
           >
             <img
@@ -56,14 +56,17 @@
                     {{ project.badge }}
                   </span>
                 </div>
-                <p class="text-muted shrink-0 font-sans text-sm">{{ project.period }}</p>
+                <p class="text-muted shrink-0 font-sans text-sm tabular-nums">
+                  {{ project.period }}
+                </p>
               </div>
               <p class="text-muted mt-1 font-sans text-sm">{{ project.role }}</p>
               <p class="text-foreground/80 mt-2 font-sans text-sm">{{ project.teaser }}</p>
             </div>
 
             <Icon
-              icon="lucide:arrow-up-right"
+              icon="lucide:chevron-right"
+              aria-hidden="true"
               class="text-muted group-hover:text-accent mt-1 size-5 shrink-0 transition-colors duration-200"
             />
           </button>

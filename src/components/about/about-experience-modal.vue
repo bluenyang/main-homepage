@@ -55,9 +55,11 @@
       ></button>
       <div
         :class="[glassPanelClass, item.hasDetailPanel ? 'max-w-5xl' : 'max-w-2xl']"
-        class="relative z-10 max-h-[85vh] w-full overflow-y-auto p-6 shadow-xl md:p-8"
+        class="relative z-10 flex max-h-[85vh] w-full flex-col overflow-hidden shadow-xl"
       >
-        <div class="flex items-start justify-between gap-4">
+        <div
+          class="border-border/60 flex shrink-0 items-start justify-between gap-4 border-b px-6 pt-5 pb-4 md:px-8 md:pt-6"
+        >
           <div>
             <h3
               :id="`experience-modal-${item.id}`"
@@ -77,14 +79,13 @@
           </button>
         </div>
 
-        <p
-          v-if="item.detailSummary"
-          class="text-foreground/90 mt-6 font-sans text-sm leading-relaxed"
-        >
-          {{ item.detailSummary }}
-        </p>
+        <div class="overflow-y-auto px-6 pt-5 pb-6 md:px-8 md:pb-8">
+          <p v-if="item.detailSummary" class="text-foreground/90 font-sans text-sm leading-relaxed">
+            {{ item.detailSummary }}
+          </p>
 
-        <AboutHomelabDiagrams v-if="item.id === 'homelab'" class="mt-8" />
+          <AboutHomelabDiagrams v-if="item.id === 'homelab'" class="mt-8" />
+        </div>
       </div>
     </div>
   </Teleport>

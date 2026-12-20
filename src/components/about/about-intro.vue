@@ -5,9 +5,9 @@
 <template>
   <section :id="'intro'" class="scroll-mt-32">
     <div :class="glassPanelClass" class="p-6 md:p-10">
-      <p class="text-muted font-sans text-sm tracking-wide uppercase">
+      <p class="text-muted font-sans text-sm">
         {{ aboutIntro.brand }} · {{ aboutIntro.nameKo }}
-        <span class="text-foreground/50">({{ aboutIntro.nameEn }})</span>
+        <span class="text-muted/80">({{ aboutIntro.nameEn }})</span>
       </p>
       <h1
         class="text-foreground mt-4 max-w-3xl font-sans text-3xl leading-tight font-semibold md:text-4xl"
