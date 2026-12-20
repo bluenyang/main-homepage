@@ -25,8 +25,8 @@ importers:
         specifier: ^1.2.7
         version: 1.2.7
       '@iconify-json/devicon':
-        specifier: ^1.2.62
-        version: 1.2.62
+        specifier: ^1.2.94
+        version: 1.2.94
       '@iconify-json/lucide':
         specifier: ^1.2.123
         version: 1.2.123
@@ -263,8 +263,8 @@ packages:
   '@iconify-json/akar-icons@1.2.7':
     resolution: {integrity: sha512-cw44dCnZgGhm6Tywxm0WALAnDB9AyGkDk7kiLMo2B/Ayt7duZu/uyrsqb55weWUN8Ge2sQAOl8MRtT6bFcLzPg==}
 
-  '@iconify-json/devicon@1.2.62':
-    resolution: {integrity: sha512-X0o0+fOJL2t5JTbDCGLRzrmvf8Pv5q8dr86+fW+F/VJ9qvXTtny6lqGIwjE9AY4VTLm3i8f/N+VtRheSW6OkEg==}
+  '@iconify-json/devicon@1.2.94':
+    resolution: {integrity: sha512-hoZr6SPan06rEwE6BlGa7+CZs6+SdJcyMZQaSDY9r/H6nnchw/hBklNHIbunXi0hTkKQqvoNFVUHdAJmtAL1Hw==}
 
   '@iconify-json/lucide@1.2.123':
     resolution: {integrity: sha512-0CozmpKXEOEEhltrfT2zt+/t1hez67Y+hM2VJWoIcBKdBrb83VYuKf+b5A0QU9HfQm+RNn2GjFWlTOwi+Ss6IA==}
@@ -1573,7 +1573,7 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/devicon@1.2.62':
+  '@iconify-json/devicon@1.2.94':
     dependencies:
       '@iconify/types': 2.0.0
 
