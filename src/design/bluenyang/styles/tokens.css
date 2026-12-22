@@ -1,0 +1,385 @@
+/* bluenyang — generated from tokens.json by scripts/ds.mjs. Do not edit by hand. */
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/Pretendard-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/Pretendard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sour Gummy";
+  src: url("../fonts/SourGummy-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jua";
+  src: url("../fonts/Jua-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pacifico";
+  src: url("../fonts/Pacifico-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="light"] {
+  --background: #fbf9f5;
+  --surface: #fffefe;
+  --well: #f3f1eb;
+  --well-strong: #e9e6df;
+  --foreground: #161b24;
+  --foreground-soft: #3b404a;
+  --muted: #5f636c;
+  --faint: #82868e;
+  --border: #dfdcd5;
+  --border-strong: #838078;
+  --primary: #1a1f2a;
+  --primary-hover: #2f3642;
+  --primary-foreground: #fcfaf6;
+  --accent: #2763ae;
+  --accent-hover: #13519b;
+  --accent-foreground: #fdfcf8;
+  --accent-soft: #e2eeff;
+  --ring: var(--accent);
+  --nyang: #8eb6e7;
+  --nyang-ink: #101d34;
+  --bell: #f5d15c;
+  --bell-foreground: #1a1f2a;
+  --bell-soft: #faf1cb;
+  --success: #057558;
+  --success-soft: #dcf5eb;
+  --warning: #915c08;
+  --warning-soft: #fdefd2;
+  --danger: #c52c26;
+  --danger-foreground: #fdfcf8;
+  --danger-soft: #fee9e6;
+  --overlay: rgba(16,29,52,0.5);
+  --mascot-plate: #ffffff;
+  --glass: rgba(255,254,254,0.72);
+  --syntax-keyword: #913378;
+  --syntax-string: #236e44;
+  --syntax-number: #9f5102;
+  --syntax-function: var(--accent);
+  --syntax-comment: var(--muted);
+  --shadow-xs: 0 1px 2px 0 rgba(16,29,52,0.06);
+  --shadow-sm: 0 1px 3px 0 rgba(16,29,52,0.08), 0 1px 2px -1px rgba(16,29,52,0.06);
+  --shadow-md: 0 0 0 1px rgba(16,29,52,0.06), 0 10px 24px -8px rgba(16,29,52,0.16), 0 2px 6px -2px rgba(16,29,52,0.08);
+  --shadow-lg: 0 0 0 1px rgba(16,29,52,0.06), 0 24px 48px -12px rgba(16,29,52,0.24), 0 6px 14px -6px rgba(16,29,52,0.1);
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #0f1114;
+  --surface: #171a1e;
+  --well: #1f2227;
+  --well-strong: #2a2e35;
+  --foreground: #eeebe5;
+  --foreground-soft: #d0cdc8;
+  --muted: #a7a49e;
+  --faint: #7d7a74;
+  --border: #2f333a;
+  --border-strong: #676c74;
+  --primary: #eeebe5;
+  --primary-hover: #d4d1ca;
+  --primary-foreground: #12161d;
+  --accent: #87b7f7;
+  --accent-hover: #a3caff;
+  --accent-foreground: #0d121b;
+  --accent-soft: #1d2f47;
+  --ring: var(--accent);
+  --bell: #eccb61;
+  --bell-foreground: #12161d;
+  --bell-soft: #3b3216;
+  --success: #65cba7;
+  --success-soft: #153227;
+  --warning: #e6b55d;
+  --warning-soft: #3c2e14;
+  --danger: #f68678;
+  --danger-foreground: #0d121b;
+  --danger-soft: #46221e;
+  --overlay: rgba(0,0,0,0.65);
+  --glass: rgba(23,26,30,0.72);
+  --syntax-keyword: #e79bce;
+  --syntax-string: #7bcc98;
+  --syntax-number: #efaf6f;
+  --syntax-function: var(--accent);
+  --syntax-comment: var(--muted);
+  --shadow-xs: 0 0 0 1px rgba(255,255,255,0.05);
+  --shadow-sm: 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-md: 0 0 0 1px rgba(255,255,255,0.08), 0 12px 28px -8px rgba(0,0,0,0.6);
+  --shadow-lg: 0 0 0 1px rgba(255,255,255,0.1), 0 24px 48px -12px rgba(0,0,0,0.7);
+}
+
+:root {
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  --control-xs: 28px;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --control-xl: 56px;
+  --touch-target: 44px;
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --icon-2xl: 48px;
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 48px;
+  --avatar-xl: 80px;
+  --avatar-2xl: 128px;
+  --header-height-sm: 48px;
+  --header-height: 56px;
+  --header-height-lg: 64px;
+  --content-sm: 640px;
+  --content-md: 768px;
+  --content-lg: 1024px;
+  --content-xl: 1152px;
+  --prose-width: 680px;
+  --menu-sm: 160px;
+  --menu-md: 192px;
+  --menu-lg: 256px;
+  --drawer-sm: 320px;
+  --drawer-md: 384px;
+  --modal-sm: 448px;
+  --modal-md: 672px;
+  --modal-lg: 896px;
+  --field-sm: 160px;
+  --field-md: 240px;
+  --field-lg: 320px;
+  --mascot-width: 672px;
+  --slide-sm: 240px;
+  --slide-md: 320px;
+  --slide-lg: 480px;
+  --track-sm: 4px;
+  --track-md: 8px;
+  --track-lg: 12px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-theme: 300ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --font-sans: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  --font-display: "Sour Gummy", "Jua", "Pretendard", sans-serif;
+  --font-wordmark: "Pacifico", "Sour Gummy", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.type-wordmark-lg {
+  font-family: var(--font-wordmark);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 400;
+}
+.type-wordmark {
+  font-family: var(--font-wordmark);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+}
+.type-wordmark-sm {
+  font-family: var(--font-wordmark);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+}
+.type-display-2xl {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 600;
+}
+.type-display-xl {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 62px;
+  font-weight: 600;
+}
+.type-display-lg {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 50px;
+  font-weight: 600;
+}
+.type-display-md {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 600;
+}
+.type-display-sm {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.type-heading-xl {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.type-heading-lg {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.type-heading-md {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.type-heading-sm {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.type-heading-xs {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.type-body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+}
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+.type-body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.type-caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.type-label-lg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.type-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.type-label-sm {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.type-nav-lg {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.type-nav {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.type-nav-sm {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.type-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.type-code-sm {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}

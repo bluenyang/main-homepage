@@ -16,6 +16,7 @@
   "sortTailwindcss": true,
   "ignorePatterns": [
     "node_modules",
+    "src/design",
     "dist",
     "coverage",
     "build",

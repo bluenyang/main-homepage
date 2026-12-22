@@ -642,6 +642,7 @@
     "**/.cache",
     "**/dist",
     "**/node_modules",
+    "src/design",
     "**/logs",
     "**/*.log",
     "**/.DS_Store",
