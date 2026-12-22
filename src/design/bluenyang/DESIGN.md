@@ -185,7 +185,7 @@ This file arrives in a folder with everything it refers to. In the design-system
 | `styles/index.css` | The one stylesheet to import. It loads `tokens.css` (custom properties, `@font-face`, `.type-*`), `tailwind.css` (Tailwind v4 theme) and `components.css` (`bn-*` parts), each in its layer. | Yes |
 | `fonts/` | Pretendard, Sour Gummy, Jua, Pacifico, JetBrains Mono (woff2). `tokens.css` loads them from `../fonts/`. | Yes |
 | `scripts/behaviors.js` | Behaviour of the parts (`window.BlueNyang`). | Only if the product does not write its own |
-| `assets/` | The cat mark and the mascot art. | Where they are shown |
+| `assets/` | The cat mark, the profile picture and the mascot art. | Where they are shown |
 | `components/<Name>.md` | Guideline and size table of each part. | For reference |
 
 1. **Tailwind CSS v4** (the intended setup). In the global stylesheet:
@@ -273,6 +273,7 @@ This file arrives in a folder with everything it refers to. In the design-system
 
 - Cap at 1152px, centred; past 1280px only gutters grow. No sideways scroll outside a carousel, a table wrapper or a code block.
 - Floating header: nearly clear at the top, `glass` with a hairline and `shadow-md` after 8px of scroll. Nav from 1024px; below that the Drawer.
+- Two pictures of the cat, never swapped: `assets/Logos/bluenyang.svg` is the logo (the favicon, the site and its projects, always on `mascot-plate`), `assets/Logos/bluenyang-profile.png` is the profile picture (BlueNyang as a person: About portrait, byline, comment; no plate).
 - The home page is the cat (Mascot lg, centred). Long pages use SectionPills in place of the header nav.
 - Surfaces climb a ladder: whitespace, hairline, `well`, card. A card has a border or a shadow, never both, and never sits in another card.
 - Left-align text, rows, dialog heads and empty states.

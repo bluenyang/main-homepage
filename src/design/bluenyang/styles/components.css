@@ -110,7 +110,8 @@ html, body { overflow-x: clip; }
 .bn-header--lg .bn-header__bar { --_h: var(--header-height-lg); }
 .bn-header__start, .bn-header__end { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .bn-header__end { flex: none; }
-.bn-header__brand { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); font: 400 24px/32px var(--font-wordmark); text-decoration: none; border-radius: var(--radius-sm); transition: color var(--dur-short) var(--ease-out); }
+/* Pacifico's tails and swashes reach past the line box, so the box that truncates the name is padded out and pulled back by the same amount */
+.bn-header__brand { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: -0.35em -0.3em; padding: 0.35em 0.3em; color: var(--foreground); font: 400 24px/32px var(--font-wordmark); text-decoration: none; border-radius: var(--radius-sm); transition: color var(--dur-short) var(--ease-out); }
 @media (hover: hover) { .bn-header__brand:hover { color: var(--accent); } }
 .bn-header--sm .bn-header__brand { font-size: 20px; line-height: 28px; }
 .bn-header__nav { display: none; min-width: 0; }

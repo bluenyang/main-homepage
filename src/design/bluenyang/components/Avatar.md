@@ -10,6 +10,8 @@ Avatar shows a person, a team or a project as a small picture, or as initials wh
 | 2xl | `bn-avatar bn-avatar--2xl` | 128px | 44px | The About portrait. |
 
 - Round by default (people). `bn-avatar--rounded` is for logos and takes a corner that grows with the size.
-- `bn-avatar--ring` adds a hairline; use it when the image has a light edge. `bn-avatar--plate` puts the white `mascot-plate` behind the cat mark, which is drawn for white paper.
+- BlueNyang the person is `assets/Logos/bluenyang-profile.png`: it carries its own `nyang` ground, so it takes no plate and no ring.
+- BlueNyang the site or a project is the cat mark, `assets/Logos/bluenyang.svg`, on `bn-avatar--rounded bn-avatar--plate bn-avatar--ring`. `bn-avatar--plate` puts the white `mascot-plate` behind the mark, which is drawn for white paper.
+- `bn-avatar--ring` adds a hairline; use it when the image has a light edge.
 - The consumer provides a square image with `width`, `height` and `alt` (empty when the name is printed beside it), or one or two initials with `role="img"` and an `aria-label`.
 - `bn-avatar-group` overlaps avatars of one size by 8px; show four at most.
