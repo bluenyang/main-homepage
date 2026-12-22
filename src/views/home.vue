@@ -3,5 +3,7 @@
 </script>
 
 <template>
-  <BluenyangHero />
+  <div class="bn-page bn-container flex justify-center">
+    <BluenyangHero />
+  </div>
 </template>

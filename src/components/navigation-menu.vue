@@ -1,12 +1,41 @@
 <script setup lang="ts">
   import { isMenuGroup, menuItems } from '@/data/menu-item';
+  import { Icon } from '@iconify/vue';
+  import { onMounted, onUnmounted, ref } from 'vue';
 
-  const itemClass =
-    'block px-3 py-2 font-medium text-foreground/80 transition-colors duration-200 hover:text-accent aria-[current=page]:text-accent';
+  // Hover and keyboard focus open a group through CSS; this state covers tap.
+  const openedMenu = ref<string | null>(null);
+
+  function toggleMenu(name: string): void {
+    openedMenu.value = openedMenu.value === name ? null : name;
+  }
+
+  function onDocumentClick(event: MouseEvent): void {
+    const target = event.target as Element | null;
+    if (!target?.closest('.bn-menu')) {
+      openedMenu.value = null;
+    }
+  }
+
+  function onKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      openedMenu.value = null;
+    }
+  }
+
+  onMounted(() => {
+    document.addEventListener('click', onDocumentClick);
+    document.addEventListener('keydown', onKeydown);
+  });
+
+  onUnmounted(() => {
+    document.removeEventListener('click', onDocumentClick);
+    document.removeEventListener('keydown', onKeydown);
+  });
 </script>
 
 <template>
-  <ul class="font-nav hidden items-center gap-x-1 text-lg lg:flex">
+  <ul class="bn-nav">
     <li v-for="menuItem in menuItems" :key="menuItem.name">
       <template v-if="!isMenuGroup(menuItem)">
         <a
@@ -14,28 +43,28 @@
           :href="menuItem.href"
           target="_blank"
           rel="noreferrer"
-          :class="itemClass"
+          class="bn-nav__link"
         >
           {{ menuItem.name }}
         </a>
-        <router-link v-else :to="menuItem.href" :class="itemClass">
+        <router-link v-else :to="menuItem.href" class="bn-nav__link">
           {{ menuItem.name }}
         </router-link>
       </template>
-      <div v-else class="group relative">
-        <button type="button" :class="itemClass">
-          {{ menuItem.name }}
-        </button>
-        <ul
-          class="border-border bg-surface pointer-events-none invisible absolute top-full left-1/2 z-10 mt-1 w-48 -translate-x-1/2 rounded-lg border py-1 opacity-0 transition-opacity duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100"
+      <div v-else class="bn-menu" :class="{ 'is-open': openedMenu === menuItem.name }">
+        <button
+          type="button"
+          class="bn-nav__link bn-menu__trigger"
+          aria-haspopup="true"
+          :aria-expanded="openedMenu === menuItem.name"
+          @click="toggleMenu(menuItem.name)"
         >
+          {{ menuItem.name }}
+          <Icon icon="lucide:chevron-down" class="bn-icon bn-menu__chev" aria-hidden="true" />
+        </button>
+        <ul class="bn-menu__panel">
           <li v-for="child in menuItem.children" :key="child.name">
-            <a
-              :href="child.href"
-              target="_blank"
-              rel="noreferrer"
-              class="text-foreground/80 hover:text-accent block px-4 py-2 text-center font-medium transition-colors duration-200"
-            >
+            <a :href="child.href" target="_blank" rel="noreferrer" class="bn-menu__item">
               {{ child.name }}
             </a>
           </li>

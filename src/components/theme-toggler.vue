@@ -9,19 +9,21 @@
   <button
     id="theme-toggle-btn"
     type="button"
-    class="text-foreground hover:bg-border/60 hover:text-accent focus-visible:outline-accent relative flex size-9 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2"
-    :aria-pressed="isDarkMode"
-    aria-label="Toggle dark mode"
+    class="bn-btn bn-btn--ghost bn-btn--icon bn-theme-toggle"
+    :aria-label="isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'"
     @click="toggleDarkMode"
   >
     <Icon
       icon="akar-icons:sun-fill"
-      class="text-foreground absolute size-5 transition-all duration-300 ease-in-out dark:scale-0 dark:-rotate-90 dark:opacity-0"
+      class="bn-icon bn-theme-toggle__icon"
+      data-for="light"
+      aria-hidden="true"
     />
     <Icon
       icon="akar-icons:moon-fill"
-      class="text-foreground absolute size-5 scale-0 rotate-90 opacity-0 transition-all duration-300 ease-in-out dark:scale-100 dark:rotate-0 dark:opacity-100"
+      class="bn-icon bn-theme-toggle__icon"
+      data-for="dark"
+      aria-hidden="true"
     />
-    <span class="sr-only">Toggle dark mode</span>
   </button>
 </template>

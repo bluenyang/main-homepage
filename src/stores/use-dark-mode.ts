@@ -5,32 +5,54 @@ export interface DarkMode {
   toggleDarkMode: () => void;
 }
 
-function readDarkMode(): boolean {
-  if (document.documentElement.classList.contains('dark')) {
-    return true;
+const THEME_KEY = 'bn-theme';
+const LEGACY_KEY = 'darkMode';
+
+type Theme = 'light' | 'dark';
+
+function readTheme(): Theme {
+  // index.html sets this before first paint; trust it when present.
+  const applied = document.documentElement.getAttribute('data-theme');
+  if (applied === 'light' || applied === 'dark') {
+    return applied;
   }
 
-  const storedDarkMode = localStorage.getItem('darkMode');
-  if (storedDarkMode !== null) {
-    return storedDarkMode === 'true';
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === 'light' || stored === 'dark') {
+      return stored;
+    }
+
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy !== null) {
+      return legacy === 'true' ? 'dark' : 'light';
+    }
+  } catch {
+    // Storage can be blocked; fall through to the system setting.
   }
 
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-const isDarkMode = ref(readDarkMode());
-
-function applyDarkMode(value: boolean): void {
-  document.documentElement.classList.toggle('dark', value);
-  localStorage.setItem('darkMode', value.toString());
+function applyTheme(theme: Theme): void {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+    localStorage.removeItem(LEGACY_KEY);
+  } catch {
+    // The theme still applies for this visit.
+  }
 }
 
-applyDarkMode(isDarkMode.value);
+const isDarkMode = ref(readTheme() === 'dark');
+
+applyTheme(isDarkMode.value ? 'dark' : 'light');
 
 export function useDarkMode(): DarkMode {
   function toggleDarkMode(): void {
     isDarkMode.value = !isDarkMode.value;
-    applyDarkMode(isDarkMode.value);
+    applyTheme(isDarkMode.value ? 'dark' : 'light');
   }
 
   return {

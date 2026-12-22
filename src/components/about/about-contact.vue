@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { aboutContact, glassPanelClass } from '@/data/about-content';
+  import { aboutContact } from '@/data/about-content';
   import { Icon } from '@iconify/vue';
 
   const links = [
@@ -7,7 +7,7 @@
       label: 'Email',
       href: `mailto:${aboutContact.email}`,
       display: aboutContact.email,
-      icon: 'mdi:email-outline',
+      icon: 'lucide:mail',
     },
     {
       label: 'GitHub',
@@ -28,30 +28,33 @@
       icon: 'mdi:linkedin',
     },
   ] as const;
+
+  function isMail(href: string): boolean {
+    return href.startsWith('mailto:');
+  }
 </script>
 
 <template>
-  <section :id="'contact'" class="scroll-mt-32">
-    <div :class="glassPanelClass" class="p-6 md:p-10">
-      <h2 class="text-foreground font-sans text-2xl font-semibold">Contact</h2>
-      <div class="mt-6 grid gap-3 sm:grid-cols-2">
-        <a
-          v-for="link in links"
-          :key="link.label"
-          :href="link.href"
-          :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
-          :rel="link.href.startsWith('mailto:') ? undefined : 'noreferrer'"
-          class="border-border/60 bg-background/30 hover:border-accent hover:text-accent flex items-center gap-3 rounded-xl border px-4 py-4 transition-colors duration-200"
-        >
-          <Icon :icon="link.icon" class="size-6 shrink-0" aria-hidden="true" />
-          <span class="min-w-0">
-            <span class="text-muted block font-sans text-xs">{{ link.label }}</span>
-            <span class="text-foreground block truncate font-sans text-sm">
-              {{ link.display }}
-            </span>
-          </span>
-        </a>
-      </div>
+  <section
+    id="contact"
+    class="bn-section grid gap-6 lg:grid-cols-[var(--field-md)_minmax(0,1fr)] lg:gap-12"
+  >
+    <h2 class="type-heading-lg">Contact</h2>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <a
+        v-for="link in links"
+        :key="link.label"
+        :href="link.href"
+        :target="isMail(link.href) ? undefined : '_blank'"
+        :rel="isMail(link.href) ? undefined : 'noreferrer'"
+        class="bn-card bn-card--sm bn-card--interactive flex items-center gap-3"
+      >
+        <Icon :icon="link.icon" class="bn-icon bn-icon--lg" aria-hidden="true" />
+        <span class="min-w-0">
+          <span class="type-caption bn-text-muted block">{{ link.label }}</span>
+          <span class="type-label block truncate">{{ link.display }}</span>
+        </span>
+      </a>
     </div>
   </section>
 </template>

@@ -1,24 +1,22 @@
 <template>
-  <div class="space-y-8">
-    <figure class="space-y-3">
+  <div class="grid gap-8">
+    <figure class="grid gap-3">
       <figcaption>
-        <h4 class="text-foreground font-sans text-base font-semibold">
-          사이트 3곳을 WireGuard 하나로
-        </h4>
-        <p class="text-muted mt-1 font-sans text-sm leading-relaxed">
+        <h3 class="type-heading-xs">사이트 3곳을 WireGuard 하나로</h3>
+        <p class="bn-text-muted mt-1">
           홈 엣지 라우터가 허브이고 원격 사이트·클라우드·모바일이 피어로 붙습니다. 사이트별 대역이
           겹치지 않아 NAT 없이 라우팅되고, 터널에는 상대 사이트 대역만 실어 인터넷 트래픽은 각
           회선으로 바로 나갑니다.
         </p>
       </figcaption>
-      <div class="border-border bg-background overflow-x-auto rounded-xl border">
+      <div class="border-border overflow-x-auto rounded-lg border">
         <svg
           viewBox="0 0 880 560"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
           aria-labelledby="homelab-overview-title homelab-overview-desc"
           class="hl-dia"
-          style="min-width: 880px"
+          style="min-width: 720px"
         >
           <title id="homelab-overview-title">사이트 개요</title>
           <desc id="homelab-overview-desc">
@@ -198,24 +196,22 @@
         </svg>
       </div>
     </figure>
-    <figure class="space-y-3">
+    <figure class="grid gap-3">
       <figcaption>
-        <h4 class="text-foreground font-sans text-base font-semibold">
-          진입점으로 공개 여부를 나눔
-        </h4>
-        <p class="text-muted mt-1 font-sans text-sm leading-relaxed">
+        <h3 class="type-heading-xs">진입점으로 공개 여부를 나눔</h3>
+        <p class="bn-text-muted mt-1">
           포트포워딩은 공개 진입점으로만 갑니다. 진입점을 지정하지 않은 서비스는 접근 제어가 걸린
           내부 진입점에만 붙어 실수로 공개되지 않고, 관리 화면은 외부에서 경로 자체가 없습니다.
         </p>
       </figcaption>
-      <div class="border-border bg-background overflow-x-auto rounded-xl border">
+      <div class="border-border overflow-x-auto rounded-lg border">
         <svg
           viewBox="0 0 880 584"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
           aria-labelledby="homelab-exposure-title homelab-exposure-desc"
           class="hl-dia"
-          style="min-width: 880px"
+          style="min-width: 720px"
         >
           <title id="homelab-exposure-title">서비스 외부 노출 경로</title>
           <desc id="homelab-exposure-desc">
@@ -390,22 +386,22 @@
         </svg>
       </div>
     </figure>
-    <figure class="space-y-3">
+    <figure class="grid gap-3">
       <figcaption>
-        <h4 class="text-foreground font-sans text-base font-semibold">서버 역할 분리</h4>
-        <p class="text-muted mt-1 font-sans text-sm leading-relaxed">
+        <h3 class="type-heading-xs">서버 역할 분리</h3>
+        <p class="bn-text-muted mt-1">
           서버 1은 Traefik과 내부 DNS를, 서버 2는 앱·인증·데이터를 맡습니다. 서버 2의 컨테이너는
           traefik-kop으로 라우트를 등록하고, 인증서는 DNS-01 와일드카드로 발급합니다.
         </p>
       </figcaption>
-      <div class="border-border bg-background overflow-x-auto rounded-xl border">
+      <div class="border-border overflow-x-auto rounded-lg border">
         <svg
           viewBox="0 0 880 384"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
           aria-labelledby="homelab-services-title homelab-services-desc"
           class="hl-dia"
-          style="min-width: 880px"
+          style="min-width: 720px"
         >
           <title id="homelab-services-title">서버 역할 · 서비스 구성</title>
           <desc id="homelab-services-desc">
@@ -557,7 +553,7 @@
     height: auto;
   }
   .hl-dia .hl-paper {
-    fill: var(--background);
+    fill: var(--surface);
   }
   .hl-dia .hl-zone {
     fill: color-mix(in oklch, var(--foreground) 3%, transparent);
@@ -573,24 +569,24 @@
   }
   .hl-dia .hl-node-srv {
     fill: var(--surface);
-    stroke: var(--foreground);
+    stroke: var(--foreground-soft);
   }
   .hl-dia .hl-node-accent {
-    fill: color-mix(in oklch, var(--accent) 12%, var(--background));
+    fill: var(--accent-soft);
     stroke: var(--accent);
     stroke-width: 1.2;
   }
   .hl-dia .hl-node-client {
-    fill: color-mix(in oklch, var(--muted) 12%, var(--background));
+    fill: color-mix(in oklch, var(--muted) 12%, var(--surface));
     stroke: var(--muted);
   }
   .hl-dia .hl-node-ext {
-    fill: color-mix(in oklch, var(--foreground) 3%, var(--background));
-    stroke: color-mix(in oklch, var(--foreground) 35%, var(--background));
+    fill: color-mix(in oklch, var(--foreground) 3%, var(--surface));
+    stroke: color-mix(in oklch, var(--foreground) 35%, var(--surface));
     stroke-dasharray: 4 3;
   }
   .hl-dia .hl-node-store {
-    fill: color-mix(in oklch, var(--foreground) 6%, var(--background));
+    fill: color-mix(in oklch, var(--foreground) 6%, var(--surface));
     stroke: var(--muted);
   }
   .hl-dia .hl-tagbox {
@@ -602,14 +598,13 @@
     stroke: color-mix(in oklch, var(--accent) 60%, transparent);
   }
   .hl-dia text {
-    font-family:
-      'Pretendard Variable', Pretendard, 'Noto Sans KR', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
   }
   .hl-dia .hl-tag,
   .hl-dia .hl-sub,
   .hl-dia .hl-label,
   .hl-dia .hl-eyebrow {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-family: var(--font-mono);
   }
   .hl-dia .hl-tag {
     font-size: 7.5px;
