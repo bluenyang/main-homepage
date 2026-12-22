@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import CatMark from '@/design/bluenyang/assets/Logos/bluenyang.svg';
+  import Profile from '@/design/bluenyang/assets/Logos/bluenyang-profile.png';
   import { aboutIntro } from '@/data/about-content';
   import { Icon } from '@iconify/vue';
 
@@ -34,8 +34,8 @@
     </div>
 
     <aside class="grid justify-items-start gap-5">
-      <span class="bn-avatar bn-avatar--2xl bn-avatar--ring bn-avatar--plate">
-        <img :src="CatMark" alt="" width="128" height="128" />
+      <span class="bn-avatar bn-avatar--2xl">
+        <img :src="Profile" alt="" width="128" height="128" />
       </span>
       <div>
         <p class="type-display-md">{{ aboutIntro.nameKo }}</p>
