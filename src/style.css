@@ -11,3 +11,13 @@
     overflow-wrap: break-word;
   }
 }
+
+@layer components {
+  /* Pacifico's glyphs reach past the wordmark's 32px line box, and the part's
+     `overflow: hidden` (for the ellipsis) cut the tails of "y" and "g".
+     Clip sideways only. Belongs in the design system; remove after the next export. */
+  .bn-header__brand {
+    overflow: visible;
+    overflow-x: clip;
+  }
+}
