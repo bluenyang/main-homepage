@@ -38,19 +38,12 @@
 </script>
 
 <template>
-  <ul
-    class="font-nav hidden items-center gap-x-0.5 overflow-x-auto text-base lg:flex"
-    aria-label="About sections"
-  >
+  <ul class="bn-pills" aria-label="About sections">
     <li v-for="section in aboutSections" :key="section.id">
       <button
         type="button"
-        class="rounded-xl px-2.5 py-1.5 font-medium whitespace-nowrap transition-colors duration-200"
-        :class="
-          activeId === section.id
-            ? 'bg-accent/15 text-accent'
-            : 'text-foreground/80 hover:text-accent'
-        "
+        class="bn-pill"
+        :aria-current="activeId === section.id ? 'true' : undefined"
         @click="scrollToSection(section.id)"
       >
         {{ section.label }}

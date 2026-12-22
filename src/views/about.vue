@@ -8,14 +8,12 @@
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 pt-28 pb-16 md:px-6">
-    <div class="flex flex-col gap-8">
-      <AboutIntro />
-      <AboutEducations />
-      <AboutSkills />
-      <AboutProjects />
-      <AboutExperiences />
-      <AboutContact />
-    </div>
+  <div class="bn-page bn-container">
+    <AboutIntro />
+    <AboutEducations />
+    <AboutSkills />
+    <AboutProjects />
+    <AboutExperiences />
+    <AboutContact />
   </div>
 </template>

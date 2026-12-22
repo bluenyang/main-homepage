@@ -28,6 +28,8 @@ export type SkillGroup = {
   items: readonly SkillItem[];
 };
 
+export type ProjectBadge = '진행 중' | '운영 중' | '유지보수';
+
 export type ProjectItem = {
   id: string;
   title: string;
@@ -43,7 +45,8 @@ export type ProjectItem = {
   challenges: readonly string[];
   learnings: readonly string[];
   links: readonly AboutLink[];
-  badge?: string;
+  /** State shown beside the title */
+  badge?: ProjectBadge;
 };
 
 export type ExperienceItem = {
@@ -61,6 +64,19 @@ export type ExperienceItem = {
   hasDetailPanel?: boolean;
 };
 
+export type AboutCta = AboutLink & {
+  /** Iconify icon name shown before the label */
+  icon: string;
+  /** The one filled button of the page */
+  primary?: boolean;
+};
+
+export type AboutFact = {
+  /** Iconify icon name */
+  icon: string;
+  text: string;
+};
+
 export type AboutIntro = {
   brand: string;
   nameKo: string;
@@ -68,7 +84,9 @@ export type AboutIntro = {
   headline: string;
   subline: string;
   body: string;
-  ctas: readonly AboutLink[];
+  /** Short facts under the name in the profile block */
+  facts: readonly AboutFact[];
+  ctas: readonly AboutCta[];
 };
 
 export type AboutContact = {
@@ -105,11 +123,24 @@ export const aboutIntro = {
   subline:
     'Spring Boot, Go, PostgreSQL, 컨테이너 기반 홈랩 인프라 운영 경험이 있는 아키텍트 지향 개발자입니다.',
   body: '백엔드 API, RDBMS 기반 시스템, 인프라와 CI/CD 파이프라인 구축 등을 직접 설계하고 운영하며 실전 경험을 쌓았습니다. 새로운 스택에 빠르게 적응하며 확장형 데스크톱 앱, MCP 기반 서비스, 개인 홈랩 인프라까지 다양한 도메인과 운영 전반에 걸쳐 문제를 해결해왔습니다.',
+  facts: [
+    { icon: 'lucide:briefcase', text: 'Insightnova AX1팀, 전임 연구원' },
+    { icon: 'lucide:map-pin', text: '대한민국 세종' },
+  ],
   ctas: [
-    { label: 'GitHub', href: 'https://github.com/bluenyang' },
-    { label: 'Blog', href: 'https://blog.bluenyang.kr' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/gyutae-ahn-35a860366' },
-    { label: 'Contact', href: 'mailto:contact@bluenyang.kr' },
+    {
+      label: 'Contact',
+      href: 'mailto:contact@bluenyang.kr',
+      icon: 'lucide:mail',
+      primary: true,
+    },
+    { label: 'GitHub', href: 'https://github.com/bluenyang', icon: 'mdi:github' },
+    { label: 'Blog', href: 'https://blog.bluenyang.kr', icon: 'lucide:coffee' },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/gyutae-ahn-35a860366',
+      icon: 'mdi:linkedin',
+    },
   ],
 } as const satisfies AboutIntro;
 
@@ -120,9 +151,9 @@ export const aboutEducations = [
   {
     id: 'academy',
     title: 'JAVA 풀스택 개발자 아카데미',
-    org: '멀티캠퍼스 · [현대이지웰]',
-    period: '2025.07 – 2025.12',
-    role: '수료 · A11yMARKET 팀장',
+    org: '멀티캠퍼스, [현대이지웰]',
+    period: '2025.07 to 2025.12',
+    role: '수료, A11yMARKET 팀장',
     teaser: '접근성 중개 쇼핑몰 프로젝트를 팀장으로 수행, 과정 프로젝트 최우수',
     bullets: [
       '4인 팀 팀장·개발 리드로 Spring Boot 기반 A11yMARKET 설계·구현',
@@ -138,7 +169,7 @@ export const aboutEducations = [
     id: 'university',
     title: '컴퓨터소프트웨어공학 학사',
     org: '원광대학교',
-    period: '2020.03 – 2026.02',
+    period: '2020.03 to 2026.02',
     role: '학사',
     teaser: '강의·실습을 정리하고 GitHub·기술 블로그에 이슈를 기록하는 학습 습관',
     bullets: [
@@ -401,8 +432,8 @@ export const aboutProjects = [
   {
     id: 'allot',
     title: 'Allot',
-    role: 'Solo · 풀스택 · Self-hosted',
-    period: '2026.11 – 현재',
+    role: 'Solo, 풀스택, Self-hosted',
+    period: '2026.11 to now',
     logo: allotLogo,
     teaser: '월급 분배·구독·할부를 계획하고 이번 달 여유를 보는 셀프 호스팅 재무 앱',
     techStack: [
@@ -443,8 +474,8 @@ export const aboutProjects = [
   {
     id: 'reins',
     title: 'reins',
-    role: 'Solo · CLI · AI 개발 하네스',
-    period: '2026.10 – 현재',
+    role: 'Solo, CLI, AI 개발 하네스',
+    period: '2026.10 to now',
     logo: reinsLogo,
     teaser: 'AI 코딩 에이전트용 하네스(AGENTS.md·skills·역할)를 설치·마이그레이션·업데이트하는 CLI',
     techStack: [
@@ -458,7 +489,7 @@ export const aboutProjects = [
     ],
     features: [
       '`npx @bluenyang/reins install`로 저장소에 에이전트 하네스를 설치·갱신',
-      'Claude Code · Codex · Antigravity · Cursor 등 여러 에이전트 지원',
+      'Claude Code, Codex, Antigravity, Cursor 등 여러 에이전트 지원',
       '역할 그룹(PM·Planner·Implementer·Auditor 등)에 모델을 배정해 단일/멀티 에이전트 전환',
       'gates.yaml로 변경된 영역의 검사만 실행, 전체 검사는 CI가 담당',
       'light/full 프로필로 큰 모델과 작은 오픈 모델 모두 지원',
@@ -481,8 +512,8 @@ export const aboutProjects = [
   {
     id: 'pipit-bot',
     title: 'Pipit',
-    role: 'Croffle Dev. · 백엔드 · Discord 봇',
-    period: '2026.08 – 현재',
+    role: 'Croffle Dev., 백엔드, Discord 봇',
+    period: '2026.08 to now',
     logo: pipitLogo,
     teaser: '소규모 개발팀의 GitHub 알림·역할·음악을 Discord 한 곳으로 모으는 봇과 대시보드',
     techStack: [
@@ -515,10 +546,10 @@ export const aboutProjects = [
   {
     id: 'croffle',
     title: 'croffle',
-    role: '팀장 · 아키텍트 · 메인 프로세스 리드 · 5인',
-    period: '2024.09 – 현재',
+    role: '팀장, 아키텍트, 메인 프로세스 리드, 5인',
+    period: '2024.09 to now',
     logo: croffleLogo,
-    teaser: '확장 가능한 Electron 생산성/일정 앱 · Release 6+ · 팀 실사용',
+    teaser: '확장 가능한 Electron 생산성/일정 앱, Release 6+, 팀 실사용',
     techStack: [
       'Electron',
       'Vue',
@@ -563,9 +594,9 @@ export const aboutProjects = [
   {
     id: 'a11ymarket',
     title: 'A11yMARKET',
-    role: '팀장 · 개발 리드 · 4인',
-    period: '2025.10 – 2025.12',
-    teaser: '웹 접근성·AI로 정보 격차를 줄이는 중개 쇼핑몰 · 멀티캠퍼스 최우수',
+    role: '팀장, 개발 리드, 4인',
+    period: '2025.10 to 2025.12',
+    teaser: '웹 접근성·AI로 정보 격차를 줄이는 중개 쇼핑몰, 멀티캠퍼스 최우수',
     techStack: [
       'Spring Boot (Java/Kotlin)',
       'JPA',
@@ -612,8 +643,8 @@ export const aboutExperiences = [
   {
     id: 'insightnova',
     title: 'Insightnova',
-    org: 'AX1팀 · 대한민국 세종',
-    period: '2026.08 – 현재',
+    org: 'AX1팀, 대한민국 세종',
+    period: '2026.08 to now',
     role: '전임 연구원',
     teaser: '내부 솔루션 개발·기능 개선과 인프라 운영을 담당',
     bullets: [
@@ -627,7 +658,7 @@ export const aboutExperiences = [
     id: 'croffle-dev',
     title: 'Croffle Dev.',
     org: 'Team Croffle',
-    period: '2024.09 – 현재',
+    period: '2024.09 to now',
     role: '개발 리드',
     teaser: '확장형 Electron 생산성 앱의 메인 프로세스·배포를 리드',
     bullets: [
@@ -643,9 +674,9 @@ export const aboutExperiences = [
   {
     id: 'homelab',
     title: 'Homelab',
-    org: 'Self-hosted · Rocky Linux',
+    org: 'Self-hosted, Rocky Linux',
     period: '운영 중',
-    role: '인프라 · 운영',
+    role: '인프라 및 운영',
     teaser: 'WireGuard로 묶은 3개 사이트 위에서 Traefik·OIDC·통합 DB 기반 Docker 홈랩 운영',
     detailSummary:
       '홈 서버 2대(Rocky Linux + Docker Compose)를 중심으로 원격 실험 사이트와 클라우드를 WireGuard 허브 앤 스포크로 묶어 하나의 사설 네트워크로 씁니다. 리버스 프록시는 진입점으로 공개 여부를 나누고, 앱은 Dex OIDC와 통합 PostgreSQL·Valkey·MinIO 위에서 GHCR 이미지로 배포합니다.',
@@ -653,7 +684,7 @@ export const aboutExperiences = [
       'OpenWrt 엣지 라우터를 허브로 원격·클라우드 사이트를 WireGuard 스플릿 터널로 연결',
       'VLAN으로 서버·개인 기기를 분리하고 겹치지 않는 대역 설계로 NAT 없이 사이트 간 라우팅',
       'Traefik 공개/내부 진입점 분리 → 진입점을 지정하지 않은 서비스는 기본 비공개',
-      'split-horizon DNS(dnsmasq) · ACME DNS-01 와일드카드 인증서',
+      'split-horizon DNS(dnsmasq), ACME DNS-01 와일드카드 인증서',
       '서비스별 DB 분산 → 통합 PostgreSQL(pgvector)·Valkey·MinIO로 백업·운영 단순화',
       'Dex OIDC로 인증 통합, GitHub Actions → GHCR → Compose 배포',
     ],
@@ -667,6 +698,3 @@ export const aboutContact = {
   blog: 'https://blog.bluenyang.kr',
   linkedin: 'https://www.linkedin.com/in/gyutae-ahn-35a860366',
 } as const satisfies AboutContact;
-
-/** Shared glass panel classes for About sections */
-export const glassPanelClass = 'rounded-2xl border border-white/10 bg-surface/50 backdrop-blur-xl';

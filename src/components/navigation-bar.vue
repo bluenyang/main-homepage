@@ -25,31 +25,21 @@
 </script>
 
 <template>
-  <div class="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 md:px-6">
-    <nav
-      id="navbar"
-      class="w-full max-w-6xl rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300"
-      :class="
-        isScrolled
-          ? 'border-border/70 bg-surface/70 shadow-lg shadow-black/10'
-          : 'bg-surface/25 border-white/15 shadow-none'
-      "
-    >
-      <div class="flex h-14 items-center justify-between gap-3 px-4 md:px-6">
-        <div class="flex shrink-0 items-center gap-x-3">
-          <SidebarToggler />
-          <router-link
-            to="/"
-            class="font-display text-foreground hover:text-accent text-2xl transition-colors duration-200"
-          >
-            BlueNyang
-          </router-link>
-        </div>
-
+  <header class="bn-header" :class="{ 'is-scrolled': isScrolled }">
+    <nav id="navbar" class="bn-header__bar" aria-label="Main">
+      <div class="bn-header__start">
+        <SidebarToggler />
+        <router-link to="/" class="bn-header__brand" aria-label="BlueNyang, home">
+          BlueNyang
+        </router-link>
+      </div>
+      <div class="bn-header__nav">
         <AboutSectionNav v-if="isAboutPage" />
         <NavigationMenu v-else />
+      </div>
+      <div class="bn-header__end">
         <ThemeToggler />
       </div>
     </nav>
-  </div>
+  </header>
 </template>

@@ -11,12 +11,9 @@
   const { isOpen, closeSidebar } = useSidebar();
   const openedMenu = ref<string | null>(null);
 
-  const itemClass =
-    'block w-full px-4 py-3 font-medium text-foreground/80 transition-colors duration-200 hover:text-accent aria-[current=page]:text-accent';
-
-  const toggleMenu = (name: string): void => {
+  function toggleMenu(name: string): void {
     openedMenu.value = openedMenu.value === name ? null : name;
-  };
+  }
 
   function scrollToSection(id: AboutSectionId): void {
     closeSidebar();
@@ -25,100 +22,108 @@
     });
   }
 
+  function onKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      closeSidebar();
+    }
+  }
+
   watch(isOpen, (open) => {
     document.body.style.overflow = open ? 'hidden' : '';
-    if (!open) {
+    if (open) {
+      window.addEventListener('keydown', onKeydown);
+    } else {
+      window.removeEventListener('keydown', onKeydown);
       openedMenu.value = null;
     }
   });
 
+  watch(() => route.fullPath, closeSidebar);
+
   onUnmounted(() => {
     document.body.style.overflow = '';
+    window.removeEventListener('keydown', onKeydown);
   });
 </script>
 
 <template>
-  <div
-    class="bg-overlay fixed inset-0 z-60 transition-opacity duration-300 lg:hidden"
-    :class="isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
-    @click="closeSidebar"
-  ></div>
+  <div class="bn-scrim lg:hidden" :class="{ 'is-open': isOpen }" @click="closeSidebar"></div>
   <div
     id="sidebar-panel"
-    class="border-border bg-surface fixed inset-y-0 left-0 z-60 h-screen w-full max-w-sm overflow-y-auto border-r p-6 transition-transform duration-300 ease-in-out lg:hidden"
-    :class="isOpen ? 'translate-x-0' : '-translate-x-full'"
+    class="bn-drawer lg:hidden"
+    :class="{ 'is-open': isOpen }"
     role="dialog"
     aria-modal="true"
     aria-labelledby="sidebar-title"
   >
-    <div class="flex items-center justify-between">
-      <h2 id="sidebar-title" class="font-headline text-foreground text-2xl">Menu</h2>
+    <div class="bn-drawer__head">
+      <h2 id="sidebar-title" class="bn-drawer__title">Menu</h2>
       <button
         id="sidebar-close-btn"
         type="button"
-        class="text-foreground hover:bg-border/60 hover:text-accent inline-flex size-9 items-center justify-center rounded-full transition-colors duration-200"
+        class="bn-btn bn-btn--ghost bn-btn--icon"
         aria-label="Close"
         @click="closeSidebar"
       >
-        <Icon icon="lucide:x" class="size-6" />
+        <Icon icon="lucide:x" class="bn-icon" aria-hidden="true" />
       </button>
     </div>
 
-    <div v-if="isAboutPage" class="mt-6">
-      <p class="text-muted px-4 font-sans text-xs tracking-wide uppercase">On this page</p>
-      <ul class="font-nav mt-2 flex w-full flex-col text-lg">
-        <li v-for="section in aboutSections" :key="section.id" class="w-full text-center">
-          <button type="button" :class="itemClass" @click="scrollToSection(section.id)">
-            {{ section.label }}
-          </button>
-        </li>
-      </ul>
-      <div class="border-border my-4 border-t"></div>
-    </div>
+    <template v-if="isAboutPage">
+      <div>
+        <p class="bn-drawer__group-label">On this page</p>
+        <ul class="bn-nav bn-nav--lg bn-nav--stack">
+          <li v-for="section in aboutSections" :key="section.id">
+            <button type="button" class="bn-nav__link w-full" @click="scrollToSection(section.id)">
+              {{ section.label }}
+            </button>
+          </li>
+        </ul>
+      </div>
+      <hr class="bn-divider" />
+    </template>
 
-    <ul
-      class="font-nav flex w-full flex-col items-center text-lg"
-      :class="isAboutPage ? '' : 'mt-6'"
-    >
-      <li v-for="menuItem in menuItems" :key="menuItem.name" class="w-full text-center">
+    <ul class="bn-nav bn-nav--lg bn-nav--stack">
+      <li v-for="menuItem in menuItems" :key="menuItem.name">
         <template v-if="!isMenuGroup(menuItem)">
           <a
             v-if="menuItem.external"
             :href="menuItem.href"
             target="_blank"
             rel="noreferrer"
-            :class="itemClass"
+            class="bn-nav__link"
             @click="closeSidebar"
           >
             {{ menuItem.name }}
           </a>
-          <router-link v-else :to="menuItem.href" :class="itemClass" @click="closeSidebar">
+          <router-link v-else :to="menuItem.href" class="bn-nav__link" @click="closeSidebar">
             {{ menuItem.name }}
           </router-link>
         </template>
-        <div v-else class="w-full text-center">
-          <button type="button" :class="itemClass" @click="toggleMenu(menuItem.name)">
+        <template v-else>
+          <button
+            type="button"
+            class="bn-nav__link w-full"
+            :aria-expanded="openedMenu === menuItem.name"
+            :aria-controls="`sidebar-group-${menuItem.name}`"
+            @click="toggleMenu(menuItem.name)"
+          >
             {{ menuItem.name }}
+            <Icon icon="lucide:chevron-down" class="bn-icon bn-menu__chev" aria-hidden="true" />
           </button>
           <div
-            class="grid transition-all duration-300 ease-in-out"
-            :class="
-              openedMenu === menuItem.name
-                ? 'grid-rows-[1fr] opacity-100'
-                : 'grid-rows-[0fr] opacity-0'
-            "
+            :id="`sidebar-group-${menuItem.name}`"
+            class="bn-collapse"
+            :class="{ 'is-open': openedMenu === menuItem.name }"
           >
-            <ul class="border-border bg-background w-full overflow-hidden rounded-lg">
-              <li
-                v-for="child in menuItem.children"
-                :key="child.name"
-                class="border-border border-b last:border-0"
-              >
+            <ul class="bn-nav bn-nav--sm bn-nav--stack pl-4">
+              <li v-for="child in menuItem.children" :key="child.name">
                 <a
                   :href="child.href"
                   target="_blank"
                   rel="noreferrer"
-                  class="text-foreground/80 hover:text-accent block px-4 py-2 text-center font-medium transition-colors duration-200"
+                  class="bn-nav__link"
+                  :tabindex="openedMenu === menuItem.name ? undefined : -1"
                   @click="closeSidebar"
                 >
                   {{ child.name }}
@@ -126,7 +131,7 @@
               </li>
             </ul>
           </div>
-        </div>
+        </template>
       </li>
     </ul>
   </div>
