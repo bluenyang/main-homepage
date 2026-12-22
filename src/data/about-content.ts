@@ -98,18 +98,20 @@ export type AboutContact = {
 
 export type AboutSectionId =
   | 'intro'
-  | 'educations'
+  | 'career'
   | 'skills'
   | 'projects'
   | 'experiences'
+  | 'educations'
   | 'contact';
 
 export const aboutSections = [
   { id: 'intro', label: 'Intro' },
-  { id: 'educations', label: 'Educations' },
+  { id: 'career', label: 'Career' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experiences', label: 'Experiences' },
+  { id: 'educations', label: 'Educations' },
   { id: 'contact', label: 'Contact' },
 ] as const satisfies readonly { id: AboutSectionId; label: string }[];
 
@@ -138,7 +140,7 @@ export const aboutIntro = {
     { label: 'Blog', href: 'https://blog.bluenyang.kr', icon: 'lucide:coffee' },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/gyutae-ahn-35a860366',
+      href: 'https://www.linkedin.com/in/bluenyang/',
       icon: 'mdi:linkedin',
     },
   ],
@@ -639,7 +641,8 @@ export const aboutProjects = [
   },
 ] satisfies readonly ProjectItem[];
 
-export const aboutExperiences = [
+// 회사 경력
+export const aboutCareers = [
   {
     id: 'insightnova',
     title: 'Insightnova',
@@ -654,6 +657,10 @@ export const aboutExperiences = [
     ],
     links: [{ label: 'Website', href: 'https://insightnova.kr' }],
   },
+] satisfies readonly ExperienceItem[];
+
+// 팀 활동과 개인 운영
+export const aboutExperiences = [
   {
     id: 'croffle-dev',
     title: 'Croffle Dev.',
@@ -696,5 +703,5 @@ export const aboutContact = {
   email: 'contact@bluenyang.kr',
   github: 'https://github.com/bluenyang',
   blog: 'https://blog.bluenyang.kr',
-  linkedin: 'https://www.linkedin.com/in/gyutae-ahn-35a860366',
+  linkedin: 'https://www.linkedin.com/in/bluenyang/',
 } as const satisfies AboutContact;
