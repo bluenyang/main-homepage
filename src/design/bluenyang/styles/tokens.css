@@ -84,7 +84,8 @@
   --danger-soft: #fee9e6;
   --overlay: rgba(16,29,52,0.5);
   --mascot-plate: #ffffff;
-  --glass: rgba(255,254,254,0.72);
+  --glass: rgba(255,254,254,0.5);
+  --glass-reflection: rgba(255,255,255,0.68);
   --syntax-keyword: #913378;
   --syntax-string: #236e44;
   --syntax-number: #9f5102;
@@ -127,7 +128,8 @@
   --danger-foreground: #0d121b;
   --danger-soft: #46221e;
   --overlay: rgba(0,0,0,0.65);
-  --glass: rgba(23,26,30,0.72);
+  --glass: rgba(23,26,30,0.5);
+  --glass-reflection: rgba(255,255,255,0.22);
   --syntax-keyword: #e79bce;
   --syntax-string: #7bcc98;
   --syntax-number: #efaf6f;
