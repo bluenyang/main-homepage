@@ -1,4 +1,4 @@
-Header is a rounded bar that floats 16px below the top edge, capped at `content-xl`. At the top of the page it is nearly clear; once the page scrolls 8px it takes the `glass` fill, a hairline and `shadow-md`.
+Header is a rounded bar that floats 16px below the top edge, capped at `content-xl`. Its frosted surface uses a 24px backdrop blur and a reflection fading down from the top edge. The surface tint goes from 42% at the top of the page to 50% (`glass`) after 8px of scroll, when it also takes a stronger hairline and `shadow-md`. The fill is solid when backdrop blur is unavailable or reduced transparency is requested.
 
 | Size | Class | Bar height | Wordmark | Nav links |
 | --- | --- | --- | --- | --- |

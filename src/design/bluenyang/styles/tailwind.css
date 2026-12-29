@@ -39,6 +39,7 @@
   --color-overlay: var(--overlay);
   --color-mascot-plate: var(--mascot-plate);
   --color-glass: var(--glass);
+  --color-glass-reflection: var(--glass-reflection);
   --color-syntax-keyword: var(--syntax-keyword);
   --color-syntax-string: var(--syntax-string);
   --color-syntax-number: var(--syntax-number);

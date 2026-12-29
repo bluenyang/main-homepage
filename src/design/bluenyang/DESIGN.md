@@ -37,7 +37,8 @@ colors:
   danger-soft: { light: "#fee9e6", dark: "#46221e" }
   overlay: { light: "rgba(16,29,52,0.5)", dark: "rgba(0,0,0,0.65)" }
   mascot-plate: { light: "#ffffff" }
-  glass: { light: "rgba(255,254,254,0.72)", dark: "rgba(23,26,30,0.72)" }
+  glass: { light: "rgba(255,254,254,0.5)", dark: "rgba(23,26,30,0.5)" }
+  glass-reflection: { light: "rgba(255,255,255,0.68)", dark: "rgba(255,255,255,0.22)" }
   syntax-keyword: { light: "#913378", dark: "#e79bce" }
   syntax-string: { light: "#236e44", dark: "#7bcc98" }
   syntax-number: { light: "#9f5102", dark: "#efaf6f" }
@@ -272,7 +273,7 @@ This file arrives in a folder with everything it refers to. In the design-system
 ### Layout
 
 - Cap at 1152px, centred; past 1280px only gutters grow. No sideways scroll outside a carousel, a table wrapper or a code block.
-- Floating header: nearly clear at the top, `glass` with a hairline and `shadow-md` after 8px of scroll. Nav from 1024px; below that the Drawer.
+- Floating header: frosted surface and a subtle top-edge reflection, with denser `glass`, a stronger hairline and `shadow-md` after 8px of scroll. Nav from 1024px; below that the Drawer.
 - Two pictures of the cat, never swapped: `assets/Logos/bluenyang.svg` is the logo (the favicon, the site and its projects, always on `mascot-plate`), `assets/Logos/bluenyang-profile.png` is the profile picture (BlueNyang as a person: About portrait, byline, comment; no plate).
 - The home page is the cat (Mascot lg, centred). Long pages use SectionPills in place of the header nav.
 - Surfaces climb a ladder: whitespace, hairline, `well`, card. A card has a border or a shadow, never both, and never sits in another card.
@@ -378,7 +379,8 @@ Do not change a part's height, padding, radius, weight or focus ring from a page
 | `danger-soft` | `#fee9e6` | `#46221e` | Tint behind an error alert or badge. Text on it is danger or foreground. |
 | `overlay` | `rgba(16,29,52,0.5)` | `rgba(0,0,0,0.65)` | Scrim behind a dialog or the mobile drawer. |
 | `mascot-plate` | `#ffffff` | `#ffffff` | The white sheet the mascot is drawn on. Only behind the mascot art, in both themes; never a page or card ground. |
-| `glass` | `rgba(255,254,254,0.72)` | `rgba(23,26,30,0.72)` | The floating header once the page has scrolled: surface at 72% under a backdrop blur. Chrome only, never a content card. |
+| `glass` | `rgba(255,254,254,0.5)` | `rgba(23,26,30,0.5)` | The floating header once the page has scrolled: a half-strength surface over a blurred backdrop. Chrome only, never a content card. |
+| `glass-reflection` | `rgba(255,255,255,0.68)` | `rgba(255,255,255,0.22)` | The inset top edge of the frosted header. Dilute for the reflection across the face. |
 | `syntax-keyword` | `#913378` | `#e79bce` | Code: keywords and tags, on well and surface. |
 | `syntax-string` | `#236e44` | `#7bcc98` | Code: strings and attribute values, on well and surface. |
 | `syntax-number` | `#9f5102` | `#efaf6f` | Code: numbers and constants, on well and surface. |
